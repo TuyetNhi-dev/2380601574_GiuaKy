@@ -1,0 +1,1536 @@
+<!-- 1. Danh sách đề thi -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách đề thi — TOEIC Reading LMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#0D9488',
+        'on-primary-light': '#1D1D1D',
+        'primary-tint': '#CCFBF1',
+        'on-primary-tint': '#134E4A',
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F0FDFA',
+        'surface-container-high': '#E6F7F4',
+        'on-surface': '#134E4A',
+        'on-surface-variant': '#475569',
+        'outline': '#475569',
+        'outline-variant': '#CCE7E3',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Trái -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface border-r border-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="flex items-center gap-gutter-sm px-2 py-2">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">TOEIC Reading</span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hệ thống LMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1 mt-6">
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tổng quan</span>
+          </a>
+          <a href="../exam-list/DanhSachDeThi.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đề thi</span>
+          </a>
+          <a href="../import-exam/ImportDeThi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import đề</span>
+          </a>
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Thống kê</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Khung nội dung bên phải -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between">
+        <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Quản lý ngân hàng đề thi TOEIC Reading</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">Khoa Ngoại ngữ</span>
+          <div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+            <i data-lucide="user-circle" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">ThS. Nguyễn Minh Hoàng</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Danh sách đề thi</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Quản lý đề thi 100 câu (Part 5 – Part 7), xem trước và xuất bản cho sinh viên.</p>
+          </div>
+          <a href="../import-exam/ImportDeThi.html" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="file-up" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import đề từ Word</span>
+          </a>
+        </div>
+
+        <!-- Tìm kiếm & Bộ lọc trạng thái -->
+        <section class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm flex-1">
+            <div class="relative w-80">
+              <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+              <input type="search" placeholder="Tìm kiếm theo tên đề thi..." class="w-full pl-9 pr-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+            </div>
+            <select aria-label="Lọc theo trạng thái" class="px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="published">Đã xuất bản</option>
+              <option value="draft">Nháp</option>
+            </select>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Tổng cộng: 6 đề thi</span>
+        </section>
+
+        <!-- Bảng dữ liệu -->
+        <section class="w-full overflow-x-auto bg-surface border border-outline-variant rounded-md shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Tên đề</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Số câu</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Thời gian</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Trạng thái</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Ngày tạo</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-md">
+              <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">ETS TOEIC Reading Test 01 - 2026</td>
+                <td class="px-gutter-md py-3 tabular-nums">100</td>
+                <td class="px-gutter-md py-3 tabular-nums">75 phút</td>
+                <td class="px-gutter-md py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Đã xuất bản</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3 text-on-surface-variant tabular-nums">18/12/2026</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a href="../preview-exam/XemTruocDeThi.html" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xem trước</a>
+                    <a href="../edit-question/SuaCauHoi.html" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sửa</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded text-on-warning-container hover:bg-warning-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Thu hồi</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Đề luyện tập Business English #04</td>
+                <td class="px-gutter-md py-3 tabular-nums">100</td>
+                <td class="px-gutter-md py-3 tabular-nums">75 phút</td>
+                <td class="px-gutter-md py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md whitespace-nowrap">
+                    <i data-lucide="file-edit" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Nháp</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3 text-on-surface-variant tabular-nums">15/12/2026</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a href="../preview-exam/XemTruocDeThi.html" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xem trước</a>
+                    <a href="../edit-question/SuaCauHoi.html" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sửa</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-light font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xuất bản</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Đề thi giữa kỳ K21 - Mã đề A</td>
+                <td class="px-gutter-md py-3 tabular-nums">100</td>
+                <td class="px-gutter-md py-3 tabular-nums">75 phút</td>
+                <td class="px-gutter-md py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Đã xuất bản</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3 text-on-surface-variant tabular-nums">10/12/2026</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a href="../preview-exam/XemTruocDeThi.html" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xem trước</a>
+                    <a href="../edit-question/SuaCauHoi.html" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sửa</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded text-on-warning-container hover:bg-warning-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Thu hồi</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Đề luyện tập Part 7 Chuyên sâu</td>
+                <td class="px-gutter-md py-3 tabular-nums">100</td>
+                <td class="px-gutter-md py-3 tabular-nums">75 phút</td>
+                <td class="px-gutter-md py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md whitespace-nowrap">
+                    <i data-lucide="file-edit" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Nháp</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3 text-on-surface-variant tabular-nums">04/12/2026</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a href="../preview-exam/XemTruocDeThi.html" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xem trước</a>
+                    <a href="../edit-question/SuaCauHoi.html" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sửa</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-light font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xuất bản</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Đề thi thử TOEIC Reading #08</td>
+                <td class="px-gutter-md py-3 tabular-nums">100</td>
+                <td class="px-gutter-md py-3 tabular-nums">75 phút</td>
+                <td class="px-gutter-md py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Đã xuất bản</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3 text-on-surface-variant tabular-nums">29/11/2026</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a href="../preview-exam/XemTruocDeThi.html" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xem trước</a>
+                    <a href="../edit-question/SuaCauHoi.html" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sửa</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded text-on-warning-container hover:bg-warning-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Thu hồi</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">ETS TOEIC Reading Test 02 - 2026</td>
+                <td class="px-gutter-md py-3 tabular-nums">100</td>
+                <td class="px-gutter-md py-3 tabular-nums">75 phút</td>
+                <td class="px-gutter-md py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Đã xuất bản</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3 text-on-surface-variant tabular-nums">20/11/2026</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a href="../preview-exam/XemTruocDeThi.html" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xem trước</a>
+                    <a href="../edit-question/SuaCauHoi.html" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sửa</a>
+                    <button type="button" class="px-2.5 py-1.5 rounded text-on-warning-container hover:bg-warning-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Thu hồi</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>if (window.lucide) { window.lucide.createIcons(); }</script>
+
+
+</body></html>
+
+<!-- 2. Import đề -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import đề — TOEIC Reading LMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#0D9488',
+        'on-primary-light': '#1D1D1D',
+        'primary-tint': '#CCFBF1',
+        'on-primary-tint': '#134E4A',
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F0FDFA',
+        'surface-container-high': '#E6F7F4',
+        'on-surface': '#134E4A',
+        'on-surface-variant': '#475569',
+        'outline': '#475569',
+        'outline-variant': '#CCE7E3',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Trái -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface border-r border-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="flex items-center gap-gutter-sm px-2 py-2">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">TOEIC Reading</span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hệ thống LMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1 mt-6">
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tổng quan</span>
+          </a>
+          <a href="../exam-list/DanhSachDeThi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đề thi</span>
+          </a>
+          <a href="../import-exam/ImportDeThi.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import đề</span>
+          </a>
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Thống kê</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Khung nội dung bên phải -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between">
+        <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Import đề thi từ Word (.docx)</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">Khoa Ngoại ngữ</span>
+          <div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+            <i data-lucide="user-circle" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">ThS. Nguyễn Minh Hoàng</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-md max-w-5xl">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Import đề</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tải lên tệp Word để hệ thống tự động phân tích cấu trúc Part 5, Part 6, Part 7 và kiểm tra tính hợp lệ.</p>
+        </div>
+
+        <!-- Vùng kéo thả .docx -->
+        <section class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <label for="docx-upload" class="border-2 border-dashed border-outline-variant hover:border-primary bg-surface-container-low rounded-md p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-primary-tint text-primary flex items-center justify-center">
+              <i data-lucide="file-up" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kéo thả file .docx vào đây hoặc nhấn để chọn tệp</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chỉ nhận file .docx có tags theo mã sinh viên</p>
+            <input id="docx-upload" type="file" accept=".docx" class="sr-only">
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container-low border border-outline-variant">
+              <i data-lucide="file-text" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">De_TOEIC_Reading_K21_09.docx</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">(428 KB)</span>
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <i data-lucide="upload-cloud" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Tải lên và kiểm tra</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Trạng thái lỗi kiểm tra định dạng -->
+        <section role="alert" class="bg-error-container border border-error rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-2 text-on-error-container">
+            <i data-lucide="alert-circle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <h2 class="font-title text-title-md text-on-error-container" data-design-text-token="title-md">File chưa hợp lệ – chưa lưu vào hệ thống</h2>
+          </div>
+          <p class="font-body text-body-sm text-on-error-container">Vui lòng sửa các lỗi dưới đây theo đúng vị trí dòng trong file Word và tải lên lại:</p>
+          <ul class="flex flex-col gap-1.5 font-body text-body-md text-on-error-container pl-1">
+            <li class="flex items-center gap-2">
+              <span class="font-mono text-mono-md px-1.5 py-0.5 rounded bg-surface border border-error/30">Dòng 42</span>
+              <span>Câu 105: thiếu thẻ ANSWER</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="font-mono text-mono-md px-1.5 py-0.5 rounded bg-surface border border-error/30">Dòng 98</span>
+              <span>Câu 118: trùng nội dung với câu 110</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="font-mono text-mono-md px-1.5 py-0.5 rounded bg-surface border border-error/30">Dòng 145</span>
+              <span>Số thứ tự câu không liên tục (129 → 131)</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Trạng thái kiểm tra thành công -->
+        <section role="status" class="bg-success-container border border-success rounded-md shadow-sm p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3 text-on-success-container">
+            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <div>
+              <h2 class="font-title text-title-md text-on-success-container" data-design-text-token="title-md">Đọc thành công 100 câu – Part 5: 30, Part 6: 16, Part 7: 54</h2>
+              <p class="font-body text-body-sm text-on-success-container">Tất cả thẻ câu hỏi, đáp án và đoạn văn đều hợp lệ. Sẵn sàng lưu vào ngân hàng đề.</p>
+            </div>
+          </div>
+          <button type="button" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="save" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Lưu đề thi</span>
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>if (window.lucide) { window.lucide.createIcons(); }</script>
+
+
+</body></html>
+
+<!-- 3. Xem trước đề -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem trước đề — TOEIC Reading LMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#0D9488',
+        'on-primary-light': '#1D1D1D',
+        'primary-tint': '#CCFBF1',
+        'on-primary-tint': '#134E4A',
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F0FDFA',
+        'surface-container-high': '#E6F7F4',
+        'on-surface': '#134E4A',
+        'on-surface-variant': '#475569',
+        'outline': '#475569',
+        'outline-variant': '#CCE7E3',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Trái -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface border-r border-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="flex items-center gap-gutter-sm px-2 py-2">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">TOEIC Reading</span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hệ thống LMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1 mt-6">
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tổng quan</span>
+          </a>
+          <a href="../exam-list/DanhSachDeThi.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đề thi</span>
+          </a>
+          <a href="../import-exam/ImportDeThi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import đề</span>
+          </a>
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Thống kê</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Khung nội dung bên phải -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between">
+        <a href="../exam-list/DanhSachDeThi.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Quay lại Danh sách đề thi</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">Khoa Ngoại ngữ</span>
+          <div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+            <i data-lucide="user-circle" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">ThS. Nguyễn Minh Hoàng</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-md max-w-6xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">ETS TOEIC Reading Test 01 - 2026</h1>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">100 câu • 75 phút • Đã xuất bản</p>
+          </div>
+        </div>
+
+        <!-- Tabs Part 5 / Part 6 / Part 7 -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-outline-variant pb-3" role="tablist">
+          <button type="button" data-part="all" class="part-tab px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Tất cả (100)</button>
+          <button type="button" data-part="part5" class="part-tab px-4 py-2 rounded bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Part 5 (30)</button>
+          <button type="button" data-part="part6" class="part-tab px-4 py-2 rounded bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Part 6 (16)</button>
+          <button type="button" data-part="part7" class="part-tab px-4 py-2 rounded bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Part 7 (54)</button>
+        </div>
+
+        <!-- PART 5 -->
+        <section data-part-section="part5" class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Part 5: Hoàn thành câu</h2>
+          <article class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2 max-w-[75ch]">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-label text-label-md px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint">Câu 105</span>
+                  <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị câu: Có</span>
+                  <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị đáp án: Có</span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface">The quarterly financial report must be submitted to the board of directors ------- Friday afternoon at the latest.</p>
+              </div>
+              <a href="../edit-question/SuaCauHoi.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Sửa</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">A. until</div>
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">B. during</div>
+              <div class="px-3.5 py-2.5 rounded border border-success bg-success-container text-on-success-container font-label text-label-lg flex items-center justify-between gap-2">
+                <span>C. by</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-md">
+                  <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Đáp án đúng</span>
+                </span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">D. since</div>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant italic">Gợi ý: Dùng giới từ &#34;by&#34; để chỉ mốc thời hạn chót (muộn nhất vào lúc...).</p>
+          </article>
+        </section>
+
+        <!-- PART 6 -->
+        <section data-part-section="part6" class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Part 6: Hoàn thành đoạn văn</h2>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg max-w-[75ch]">
+            <p class="font-label text-label-md text-on-surface-variant mb-2">Đoạn văn (Câu 131 – 134)</p>
+            <p class="font-body text-body-lg text-on-surface">
+              Dear Valued Customers, we are pleased to announce that our downtown branch will be relocating to a larger facility on Maple Avenue starting next month. The new office will feature expanded parking and extended service hours to better <strong>[131]</strong> your needs.
+            </p>
+          </div>
+
+          <article class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2 max-w-[75ch]">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-label text-label-md px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint">Câu 131</span>
+                  <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị câu: Không</span>
+                  <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị đáp án: Có</span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface">Chọn từ thích hợp điền vào chỗ trống [131].</p>
+              </div>
+              <a href="../edit-question/SuaCauHoi.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Sửa</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+              <div class="px-3.5 py-2.5 rounded border border-success bg-success-container text-on-success-container font-label text-label-lg flex items-center justify-between gap-2">
+                <span>A. accommodate</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-md">
+                  <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Đáp án đúng</span>
+                </span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">B. accommodation</div>
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">C. accommodating</div>
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">D. accommodated</div>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant italic">Gợi ý: Sau &#34;to better&#34; cần một động từ nguyên mẫu (accommodate your needs).</p>
+          </article>
+        </section>
+
+        <!-- PART 7 -->
+        <section data-part-section="part7" class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Part 7: Đọc hiểu đoạn văn</h2>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg max-w-[75ch]">
+            <p class="font-label text-label-md text-on-surface-variant mb-2">Thông báo nội bộ (Câu 147 – 148)</p>
+            <p class="font-body text-body-lg text-on-surface">
+              <strong>Notice to All Staff:</strong> Beginning June 1, all employees must scan their digital ID badges when entering the third-floor research lab. Physical keycards will no longer be accepted after May 31. Please contact the IT Helpdesk on extension 402 if your mobile badge fails to activate.
+            </p>
+          </div>
+
+          <article class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2 max-w-[75ch]">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-label text-label-md px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint">Câu 147</span>
+                  <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị câu: Không</span>
+                  <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị đáp án: Không</span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface">What is the purpose of this notice?</p>
+              </div>
+              <a href="../edit-question/SuaCauHoi.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Sửa</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">A. To announce a new research project</div>
+              <div class="px-3.5 py-2.5 rounded border border-success bg-success-container text-on-success-container font-label text-label-lg flex items-center justify-between gap-2">
+                <span>B. To inform staff of a security update</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-md">
+                  <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Đáp án đúng</span>
+                </span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">C. To recruit technicians for the IT department</div>
+              <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">D. To schedule an annual building inspection</div>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant italic">Gợi ý: Thông báo chuyển đổi từ thẻ cứng sang thẻ điện tử khi ra vào phòng thí nghiệm.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) { window.lucide.createIcons(); }
+    const tabs = document.querySelectorAll('.part-tab');
+    const sections = document.querySelectorAll('[data-part-section]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.part;
+        tabs.forEach((t) => {
+          t.classList.remove('bg-primary', 'text-on-primary');
+          t.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary', 'text-on-primary');
+        tab.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        sections.forEach((sec) => {
+          sec.hidden = target !== 'all' && sec.dataset.partSection !== target;
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- 4. Sửa câu hỏi -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sửa câu hỏi (Side Drawer) — TOEIC Reading LMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#0D9488',
+        'on-primary-light': '#1D1D1D',
+        'primary-tint': '#CCFBF1',
+        'on-primary-tint': '#134E4A',
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F0FDFA',
+        'surface-container-high': '#E6F7F4',
+        'on-surface': '#134E4A',
+        'on-surface-variant': '#475569',
+        'outline': '#475569',
+        'outline-variant': '#CCE7E3',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Trái -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface border-r border-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="flex items-center gap-gutter-sm px-2 py-2">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface">TOEIC Reading</span>
+            <span class="font-body text-label-sm text-on-surface-variant">Hệ thống LMS</span>
+          </div>
+        </div>
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1 mt-6">
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Tổng quan</span>
+          </a>
+          <a href="../exam-list/DanhSachDeThi.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary">
+            <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Đề thi</span>
+          </a>
+          <a href="../import-exam/ImportDeThi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant">
+            <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Import đề</span>
+          </a>
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Thống kê</span>
+          </a>
+        </nav>
+      </div>
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg">Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Nội dung nền -->
+    <div class="flex-1 min-w-0 flex flex-col pointer-events-none select-none">
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between">
+        <span class="font-label text-label-lg text-primary">Quay lại Danh sách đề thi</span>
+        <span class="font-label text-label-lg text-on-surface">ThS. Nguyễn Minh Hoàng</span>
+      </header>
+      <main class="p-page-margin flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-on-surface">ETS TOEIC Reading Test 01 - 2026</h1>
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg">
+          <p class="font-body text-body-lg text-on-surface">Câu 105: The quarterly financial report must be submitted to the board of directors ------- Friday afternoon at the latest.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Side Drawer bên phải -->
+    <section role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-xl bg-surface border-l border-outline-variant shadow-xl min-h-[1024px] flex flex-col justify-between z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+          <div>
+            <h2 id="drawer-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sửa câu hỏi #105</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Part 5 • ETS TOEIC Reading Test 01 - 2026</p>
+          </div>
+          <a href="../preview-exam/XemTruocDeThi.html" aria-label="Đóng ngăn kéo" class="w-9 h-9 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+        </header>
+
+        <form class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nội dung câu hỏi</span>
+            <textarea rows="3" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">The quarterly financial report must be submitted to the board of directors ------- Friday afternoon at the latest.</textarea>
+          </label>
+
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Đáp án A</span>
+              <input type="text" value="until" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Đáp án B</span>
+              <input type="text" value="during" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Đáp án C</span>
+              <input type="text" value="by" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Đáp án D</span>
+              <input type="text" value placeholder="Nhập nội dung đáp án D..." aria-invalid="true" aria-describedby="error-ans-d" class="w-full px-3 py-2 rounded border border-error bg-surface font-body text-body-md focus:border-error focus:ring-2 focus:ring-error-container focus:outline-none">
+              <span id="error-ans-d" role="alert" class="font-body text-body-sm text-error flex items-center gap-1">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Vui lòng nhập nội dung đáp án D (không được để trống).</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Radio group Đáp án đúng -->
+          <fieldset class="flex flex-col gap-2">
+            <legend class="font-label text-label-lg text-on-surface mb-1">Đáp án đúng</legend>
+            <div class="grid grid-cols-4 gap-gutter-sm">
+              <label class="flex items-center justify-center gap-2 p-2 rounded border border-outline-variant cursor-pointer hover:bg-surface-container-low">
+                <input type="radio" name="correct-ans" value="A" class="text-primary focus:ring-primary">
+                <span class="font-label text-label-lg">A</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-2 rounded border border-outline-variant cursor-pointer hover:bg-surface-container-low">
+                <input type="radio" name="correct-ans" value="B" class="text-primary focus:ring-primary">
+                <span class="font-label text-label-lg">B</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-2 rounded border border-success bg-success-container text-on-success-container cursor-pointer">
+                <input type="radio" name="correct-ans" value="C" checked class="text-success focus:ring-success">
+                <span class="font-label text-label-lg">C</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-2 rounded border border-outline-variant cursor-pointer hover:bg-surface-container-low">
+                <input type="radio" name="correct-ans" value="D" class="text-primary focus:ring-primary">
+                <span class="font-label text-label-lg">D</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Gợi ý</span>
+            <textarea rows="2" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">Dùng giới từ &#34;by&#34; để chỉ mốc thời hạn chót (muộn nhất vào lúc...).</textarea>
+          </label>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant bg-surface-container-low cursor-pointer">
+              <span class="font-label text-label-lg text-on-surface">Cho phép hoán vị câu hỏi</span>
+              <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+                <span class="switch-thumb inline-block h-5 w-5 translate-x-5 rounded-full bg-surface transition-transform"></span>
+              </button>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant bg-surface-container-low cursor-pointer">
+              <span class="font-label text-label-lg text-on-surface">Cho phép hoán vị đáp án</span>
+              <button type="button" role="switch" aria-checked="true" class="switch-btn relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+                <span class="switch-thumb inline-block h-5 w-5 translate-x-5 rounded-full bg-surface transition-transform"></span>
+              </button>
+            </label>
+          </div>
+        </form>
+      </div>
+
+      <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex items-center justify-end gap-gutter-sm">
+        <a href="../preview-exam/XemTruocDeThi.html" class="px-gutter-md py-2.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Hủy</a>
+        <button type="button" class="px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">Lưu thay đổi</button>
+      </footer>
+    </section>
+  </div>
+  <script>
+    if (window.lucide) { window.lucide.createIcons(); }
+    document.querySelectorAll('.switch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const checked = btn.getAttribute('aria-checked') === 'true';
+        btn.setAttribute('aria-checked', String(!checked));
+        const thumb = btn.querySelector('.switch-thumb');
+        if (!checked) {
+          btn.classList.remove('bg-outline');
+          btn.classList.add('bg-primary');
+          thumb.classList.remove('translate-x-1');
+          thumb.classList.add('translate-x-5');
+        } else {
+          btn.classList.remove('bg-primary');
+          btn.classList.add('bg-outline');
+          thumb.classList.remove('translate-x-5');
+          thumb.classList.add('translate-x-1');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- 5. Thống kê -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thống kê — TOEIC Reading LMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#0D9488',
+        'on-primary-light': '#1D1D1D',
+        'primary-tint': '#CCFBF1',
+        'on-primary-tint': '#134E4A',
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F0FDFA',
+        'surface-container-high': '#E6F7F4',
+        'on-surface': '#134E4A',
+        'on-surface-variant': '#475569',
+        'outline': '#475569',
+        'outline-variant': '#CCE7E3',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22.5px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Trái -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface border-r border-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="flex items-center gap-gutter-sm px-2 py-2">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">TOEIC Reading</span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hệ thống LMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1 mt-6">
+          <a href="../statistics/ThongKe.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tổng quan</span>
+          </a>
+          <a href="../exam-list/DanhSachDeThi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đề thi</span>
+          </a>
+          <a href="../import-exam/ImportDeThi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import đề</span>
+          </a>
+          <a href="../statistics/ThongKe.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Thống kê</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Khung nội dung bên phải -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between">
+        <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Phân tích kết quả thi &amp; chất lượng câu hỏi</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">Khoa Ngoại ngữ</span>
+          <div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+            <i data-lucide="user-circle" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">ThS. Nguyễn Minh Hoàng</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Thống kê</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Theo dõi lượt làm bài, điểm trung bình theo đề và 10 câu hỏi có tỷ lệ sai cao nhất.</p>
+        </div>
+
+        <!-- 3 KPI Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="h-full bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface-variant">Lượt làm bài</span>
+              <span class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center">
+                <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <p class="font-display text-display-lg text-on-surface tabular-nums">1.482</p>
+            <span class="font-body text-body-sm text-on-success-container">+12,4% so với tháng trước</span>
+          </article>
+
+          <article class="h-full bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface-variant">Điểm trung bình</span>
+              <span class="w-9 h-9 rounded bg-warning-container text-accent flex items-center justify-center">
+                <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <p class="font-display text-display-lg text-on-surface tabular-nums">345 / 495</p>
+            <span class="font-body text-body-sm text-on-success-container">Tăng 18 điểm so với kỳ trước</span>
+          </article>
+
+          <article class="h-full bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface-variant">Đề đã xuất bản</span>
+              <span class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center">
+                <i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <p class="font-display text-display-lg text-on-surface tabular-nums">14</p>
+            <span class="font-body text-body-sm text-on-surface-variant">3 đề nháp đang chờ rà soát</span>
+          </article>
+        </section>
+
+        <!-- Biểu đồ cột Điểm trung bình theo đề -->
+        <section class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Điểm trung bình theo đề</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Trục tung: Điểm Reading (0 – 495) • Trục hoành: Mã đề thi</p>
+            </div>
+          </div>
+
+          <div class="flex gap-gutter-md pt-2">
+            <!-- Trục tung -->
+            <div class="flex flex-col justify-between h-52 pb-7 text-right font-mono text-mono-md text-on-surface-variant tabular-nums">
+              <span>495</span>
+              <span>375</span>
+              <span>250</span>
+              <span>125</span>
+              <span>0</span>
+            </div>
+
+            <!-- Vùng cột -->
+            <div class="flex-1 flex flex-col">
+              <div class="grid grid-cols-6 gap-gutter-md items-end h-44 border-l border-b border-outline-variant px-gutter-md">
+                <div class="flex flex-col items-center gap-1 h-full justify-end group">
+                  <span class="px-2 py-0.5 rounded bg-on-surface text-surface font-mono text-mono-md tabular-nums">362</span>
+                  <div class="w-12 rounded-t bg-primary group-hover:bg-primary-light transition-colors" style="height: 73%;"></div>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end group">
+                  <span class="px-2 py-0.5 rounded bg-on-surface text-surface font-mono text-mono-md tabular-nums">318</span>
+                  <div class="w-12 rounded-t bg-primary group-hover:bg-primary-light transition-colors" style="height: 64%;"></div>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end group">
+                  <span class="px-2 py-0.5 rounded bg-on-surface text-surface font-mono text-mono-md tabular-nums">385</span>
+                  <div class="w-12 rounded-t bg-primary group-hover:bg-primary-light transition-colors" style="height: 78%;"></div>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end group">
+                  <span class="px-2 py-0.5 rounded bg-on-surface text-surface font-mono text-mono-md tabular-nums">294</span>
+                  <div class="w-12 rounded-t bg-accent transition-colors" style="height: 59%;"></div>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end group">
+                  <span class="px-2 py-0.5 rounded bg-on-surface text-surface font-mono text-mono-md tabular-nums">352</span>
+                  <div class="w-12 rounded-t bg-primary group-hover:bg-primary-light transition-colors" style="height: 71%;"></div>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end group">
+                  <span class="px-2 py-0.5 rounded bg-on-surface text-surface font-mono text-mono-md tabular-nums">340</span>
+                  <div class="w-12 rounded-t bg-primary group-hover:bg-primary-light transition-colors" style="height: 69%;"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-6 gap-gutter-md px-gutter-md pt-2 text-center font-body text-body-sm text-on-surface-variant">
+                <span>ETS Test 01</span>
+                <span>Business #04</span>
+                <span>Giữa kỳ K21</span>
+                <span>Part 7 Pro</span>
+                <span>Thử #08</span>
+                <span>ETS Test 02</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bảng Top 10 câu sai nhiều nhất -->
+        <section class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="p-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Top 10 câu sai nhiều nhất</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Câu</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Part</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Tỷ lệ sai (%)</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Đáp án đúng</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 189 — Suy luận mục đích email phản hồi (ETS Test 01)</td>
+                  <td class="px-gutter-md py-2.5">Part 7</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-error tabular-nums">68,4%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">B</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 142 — Chèn câu hoàn chỉnh vào đoạn văn (Giữa kỳ K21)</td>
+                  <td class="px-gutter-md py-2.5">Part 6</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-error tabular-nums">64,1%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">D</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 118 — Phân biệt liên từ nhượng bộ (ETS Test 01)</td>
+                  <td class="px-gutter-md py-2.5">Part 5</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-error tabular-nums">59,8%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">A</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 197 — Đối chiếu thông tin hai văn bản (Thử #08)</td>
+                  <td class="px-gutter-md py-2.5">Part 7</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-error tabular-nums">57,2%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">C</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 124 — Chia thì hiện tại hoàn thành tiếp diễn (Business #04)</td>
+                  <td class="px-gutter-md py-2.5">Part 5</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-on-warning-container tabular-nums">53,6%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">B</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 164 — Tìm từ đồng nghĩa trong ngữ cảnh (ETS Test 01)</td>
+                  <td class="px-gutter-md py-2.5">Part 7</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-on-warning-container tabular-nums">51,0%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">A</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 135 — Đại từ quan hệ trong mệnh đề rút gọn (Giữa kỳ K21)</td>
+                  <td class="px-gutter-md py-2.5">Part 6</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-on-warning-container tabular-nums">48,9%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">C</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 153 — Câu hỏi phủ định NOT true (Thử #08)</td>
+                  <td class="px-gutter-md py-2.5">Part 7</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-on-warning-container tabular-nums">46,5%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">D</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 176 — Xác định vị trí chèn câu [1]–[4] (Part 7 Pro)</td>
+                  <td class="px-gutter-md py-2.5">Part 7</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-on-warning-container tabular-nums">44,2%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">B</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-2.5">Câu 109 — Giới từ chỉ thời hạn by vs. until (ETS Test 01)</td>
+                  <td class="px-gutter-md py-2.5">Part 5</td>
+                  <td class="px-gutter-md py-2.5 font-semibold text-on-warning-container tabular-nums">41,7%</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-md">C</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>if (window.lucide) { window.lucide.createIcons(); }</script>
+
+
+</body></html>

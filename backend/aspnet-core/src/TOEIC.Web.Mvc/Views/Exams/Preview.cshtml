@@ -1,0 +1,296 @@
+@using TOEIC.Web.Views
+@model TOEIC.Exams.Dto.ExamDetailDto
+@{
+    Layout = "~/Views/Shared/_LecturerLayout.cshtml";
+    ViewBag.Title = Model.Title;
+    ViewBag.Nav = "exams";
+    var parts = new[] { 5, 6, 7 };
+    var counts = parts.ToDictionary(p => p, p => Model.Questions.Count(q => q.Part == p));
+    const string tabOn = "part-tab px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+    const string tabOff = "part-tab px-4 py-2 rounded bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+    var editFirst = Context.Request.Query["edit"] == "first";
+}
+
+@section headerLeft {
+    <a href="@Url.Action("Index")" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Quay lại Danh sách đề thi</span>
+    </a>
+}
+
+<main class="flex-1 p-page-margin flex flex-col gap-gutter-md max-w-6xl">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">@Model.Title</h1>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums">@Model.Questions.Count câu • @Model.DurationMinutes phút • @(Model.IsPublished ? "Đã xuất bản" : "Nháp")</p>
+        </div>
+    </div>
+
+    <!-- Tabs Part 5 / Part 6 / Part 7 -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-outline-variant pb-3" role="tablist">
+        <button type="button" data-part="all" class="@tabOn">Tất cả (@Model.Questions.Count)</button>
+        @foreach (var p in parts)
+        {
+            <button type="button" data-part="part@(p)" class="@tabOff">Part @p (@counts[p])</button>
+        }
+    </div>
+
+    @if (Model.Questions.Count == 0)
+    {
+        <p class="font-body text-body-md text-on-surface-variant">Đề thi chưa có câu hỏi nào.</p>
+    }
+
+    @foreach (var p in parts.Where(p => counts[p] > 0))
+    {
+        <section data-part-section="part@(p)" class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">@ExamViewHelper.PartTitle(p)</h2>
+
+            @if (p == 5)
+            {
+                foreach (var q in Model.Questions.Where(q => q.Part == 5 && q.GroupId == null))
+                {
+                    <partial name="_QuestionCard" model="q" />
+                }
+            }
+            else
+            {
+                foreach (var g in Model.Groups.Where(g => g.Part == p))
+                {
+                    <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg max-w-[75ch] flex flex-col gap-2">
+                        <p class="font-label text-label-md text-on-surface-variant">Đoạn văn (@ExamViewHelper.RangeText(g.RangeLabel))</p>
+                        @ExamViewHelper.Passage(g.PassageText)
+                    </div>
+                    foreach (var q in Model.Questions.Where(q => q.GroupId == g.Id))
+                    {
+                        <partial name="_QuestionCard" model="q" />
+                    }
+                }
+                foreach (var q in Model.Questions.Where(q => q.Part == p && q.GroupId == null))
+                {
+                    <partial name="_QuestionCard" model="q" />
+                }
+            }
+        </section>
+    }
+</main>
+
+<!-- Side Drawer: Sửa câu hỏi -->
+<div id="drawer-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/30 flex justify-end">
+    <section role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-xl h-full bg-surface border-l border-outline-variant shadow-xl flex flex-col justify-between">
+        <div class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+            <header class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+                <div>
+                    <h2 id="drawer-title" class="font-headline text-headline-md text-on-surface">Sửa câu hỏi</h2>
+                    <p id="drawer-sub" class="font-body text-body-sm text-on-surface-variant"></p>
+                </div>
+                <button type="button" data-close-drawer aria-label="Đóng ngăn kéo" class="w-9 h-9 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+                </button>
+            </header>
+
+            <form id="edit-form" class="flex flex-col gap-gutter-md" novalidate>
+                <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-lg text-on-surface">Nội dung câu hỏi</span>
+                    <textarea id="f-content" rows="3" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none"></textarea>
+                    <span id="err-content" hidden role="alert" class="font-body text-body-sm text-error flex items-center gap-1">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>Vui lòng nhập nội dung câu hỏi.</span>
+                    </span>
+                </label>
+
+                <div class="grid grid-cols-1 gap-gutter-sm">
+                    @foreach (var l in new[] { "A", "B", "C", "D" })
+                    {
+                        <label class="flex flex-col gap-1">
+                            <span class="font-label text-label-md text-on-surface">Đáp án @l</span>
+                            <input id="f-opt-@l" type="text" placeholder="Nhập nội dung đáp án @l..." aria-describedby="err-opt-@l"
+                                   class="opt-input w-full px-3 py-2 rounded border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+                            <span id="err-opt-@l" hidden role="alert" class="font-body text-body-sm text-error flex items-center gap-1">
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span>Vui lòng nhập nội dung đáp án @l (không được để trống).</span>
+                            </span>
+                        </label>
+                    }
+                </div>
+
+                <!-- Radio group Đáp án đúng -->
+                <fieldset class="flex flex-col gap-2">
+                    <legend class="font-label text-label-lg text-on-surface mb-1">Đáp án đúng</legend>
+                    <div id="correct-group" class="grid grid-cols-4 gap-gutter-sm">
+                        @foreach (var l in new[] { "A", "B", "C", "D" })
+                        {
+                            <label class="correct-opt flex items-center justify-center gap-2 p-2 rounded border border-outline-variant cursor-pointer hover:bg-surface-container-low">
+                                <input type="radio" name="correct-ans" value="@l" class="text-primary focus:ring-primary">
+                                <span class="font-label text-label-lg">@l</span>
+                            </label>
+                        }
+                    </div>
+                </fieldset>
+
+                <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-lg text-on-surface">Gợi ý</span>
+                    <textarea id="f-hint" rows="2" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none"></textarea>
+                </label>
+
+                <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant bg-surface-container-low">
+                        <span id="lbl-shuffle-q" class="font-label text-label-lg text-on-surface">Cho phép hoán vị câu hỏi</span>
+                        <button id="f-shuffle-q" type="button" role="switch" aria-checked="false" aria-labelledby="lbl-shuffle-q" class="switch-btn relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+                            <span class="switch-thumb inline-block h-5 w-5 translate-x-1 rounded-full bg-surface transition-transform"></span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-gutter-md p-3 rounded border border-outline-variant bg-surface-container-low">
+                        <span id="lbl-shuffle-a" class="font-label text-label-lg text-on-surface">Cho phép hoán vị đáp án</span>
+                        <button id="f-shuffle-a" type="button" role="switch" aria-checked="false" aria-labelledby="lbl-shuffle-a" class="switch-btn relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">
+                            <span class="switch-thumb inline-block h-5 w-5 translate-x-1 rounded-full bg-surface transition-transform"></span>
+                        </button>
+                    </div>
+                    <p id="shuffle-note" hidden class="font-body text-body-sm text-on-surface-variant">Hoán vị câu chỉ áp dụng cho câu Part 5 (câu đơn, không thuộc đoạn văn).</p>
+                </div>
+            </form>
+        </div>
+        <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex items-center justify-end gap-gutter-sm">
+            <button type="button" data-close-drawer class="px-gutter-md py-2.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Hủy</button>
+            <button id="save-btn" type="button" class="px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light font-label text-label-lg disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary">Lưu thay đổi</button>
+        </footer>
+    </section>
+</div>
+
+@section scripts {
+<script>
+(function () {
+    const examTitle = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Title));
+    const $ = (id) => document.getElementById(id);
+    const labels = ['A', 'B', 'C', 'D'];
+
+    // ---------- Tabs ----------
+    const tabs = document.querySelectorAll('.part-tab');
+    const sections = document.querySelectorAll('[data-part-section]');
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.className = t === tab ? '@tabOn' : '@tabOff');
+        sections.forEach((sec) => sec.hidden = tab.dataset.part !== 'all' && sec.dataset.partSection !== tab.dataset.part);
+    }));
+
+    // ---------- Switch ----------
+    function setSwitch(btn, on) {
+        btn.setAttribute('aria-checked', String(on));
+        btn.classList.toggle('bg-primary', on);
+        btn.classList.toggle('bg-outline', !on);
+        const thumb = btn.querySelector('.switch-thumb');
+        thumb.classList.toggle('translate-x-5', on);
+        thumb.classList.toggle('translate-x-1', !on);
+    }
+    document.querySelectorAll('.switch-btn').forEach((btn) =>
+        btn.addEventListener('click', () => { if (!btn.disabled) setSwitch(btn, btn.getAttribute('aria-checked') !== 'true'); }));
+
+    // ---------- Correct answer radios ----------
+    function paintCorrect() {
+        document.querySelectorAll('.correct-opt').forEach((lbl) => {
+            const on = lbl.querySelector('input').checked;
+            lbl.className = 'correct-opt flex items-center justify-center gap-2 p-2 rounded border cursor-pointer ' +
+                (on ? 'border-success bg-success-container text-on-success-container' : 'border-outline-variant hover:bg-surface-container-low');
+        });
+    }
+    $('correct-group').addEventListener('change', paintCorrect);
+
+    // ---------- Validation ----------
+    function fieldError(input, errEl, show) {
+        errEl.hidden = !show;
+        input.setAttribute('aria-invalid', String(show));
+        input.classList.toggle('border-error', show);
+        input.classList.toggle('border-outline-variant', !show);
+    }
+    labels.forEach((l) => $('f-opt-' + l).addEventListener('input', (e) => {
+        if (e.target.value.trim()) fieldError(e.target, $('err-opt-' + l), false);
+    }));
+
+    // ---------- Drawer ----------
+    let current = null;
+    async function openEditor(id) {
+        try {
+            current = await toeic.api('GET', 'Exam/GetQuestion?id=' + id);
+        } catch (ex) { toeic.toast(ex.message, 'error'); return; }
+        $('drawer-title').textContent = 'Sửa câu hỏi #' + current.number;
+        $('drawer-sub').textContent = `Part ${current.part} • ${examTitle}`;
+        $('f-content').value = current.content || '';
+        labels.forEach((l) => {
+            const opt = current.options.find((o) => o.label === l);
+            $('f-opt-' + l).value = opt ? opt.content : '';
+            fieldError($('f-opt-' + l), $('err-opt-' + l), false);
+        });
+        fieldError($('f-content'), $('err-content'), false);
+        document.querySelectorAll('input[name="correct-ans"]').forEach((r) => r.checked = r.value === current.correctAnswer);
+        paintCorrect();
+        $('f-hint').value = current.hint || '';
+        const canShuffleQ = current.part === 5 && !current.groupId;
+        setSwitch($('f-shuffle-q'), current.shuffleQuestion);
+        $('f-shuffle-q').disabled = !canShuffleQ;
+        $('f-shuffle-q').classList.toggle('opacity-50', !canShuffleQ);
+        $('shuffle-note').hidden = canShuffleQ;
+        setSwitch($('f-shuffle-a'), current.shuffleAnswers);
+        $('drawer-backdrop').hidden = false;
+        toeic.icons();
+        $('f-content').focus();
+    }
+    const closeDrawer = () => { $('drawer-backdrop').hidden = true; current = null; };
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-edit-question]');
+        if (btn) openEditor(btn.dataset.editQuestion);
+        if (e.target.closest('[data-close-drawer]') || e.target.id === 'drawer-backdrop') closeDrawer();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('drawer-backdrop').hidden) closeDrawer(); });
+
+    $('save-btn').addEventListener('click', async () => {
+        if (!current) return;
+        let ok = true;
+        const content = $('f-content').value.trim();
+        const contentRequired = !current.groupId;
+        fieldError($('f-content'), $('err-content'), contentRequired && !content);
+        if (contentRequired && !content) ok = false;
+        labels.forEach((l) => {
+            const empty = !$('f-opt-' + l).value.trim();
+            fieldError($('f-opt-' + l), $('err-opt-' + l), empty);
+            if (empty) ok = false;
+        });
+        const correct = document.querySelector('input[name="correct-ans"]:checked')?.value;
+        if (!correct) { toeic.toast('Vui lòng chọn đáp án đúng.', 'error'); ok = false; }
+        if (!ok) return;
+
+        $('save-btn').disabled = true;
+        try {
+            await toeic.api('PUT', 'Exam/UpdateQuestion', {
+                id: current.id,
+                content,
+                optionA: $('f-opt-A').value, optionB: $('f-opt-B').value,
+                optionC: $('f-opt-C').value, optionD: $('f-opt-D').value,
+                correctAnswer: correct,
+                hint: $('f-hint').value,
+                shuffleQuestion: $('f-shuffle-q').getAttribute('aria-checked') === 'true',
+                shuffleAnswers: $('f-shuffle-a').getAttribute('aria-checked') === 'true'
+            });
+            sessionStorage.setItem('toeic-scroll', 'q-' + current.id);
+            const url = new URL(location.href);
+            if (url.searchParams.has('edit')) { url.searchParams.delete('edit'); location.replace(url.pathname + url.search); }
+            else location.reload();
+        } catch (ex) {
+            toeic.toast(ex.message, 'error');
+            $('save-btn').disabled = false;
+        }
+    });
+
+    const scrollTarget = sessionStorage.getItem('toeic-scroll');
+    if (scrollTarget) {
+        sessionStorage.removeItem('toeic-scroll');
+        const el = document.getElementById(scrollTarget);
+        if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('ring-2', 'ring-primary'); }
+        toeic.toast('Đã lưu thay đổi.', 'success');
+    }
+
+    @if (editFirst && Model.Questions.Count > 0)
+    {
+        <text>openEditor(@Model.Questions.OrderBy(q => q.Number).First().Id);</text>
+    }
+})();
+</script>
+}

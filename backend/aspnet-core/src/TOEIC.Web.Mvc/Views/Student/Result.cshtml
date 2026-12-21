@@ -1,0 +1,121 @@
+@using System.Globalization
+@model TOEIC.Exams.Dto.AttemptResultDto
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+    ViewBag.Title = "Kết quả bài thi";
+    const double circumference = 326.7; // 2 * PI * 52
+    var ratio = Model.Total == 0 ? 0 : (double)Model.CorrectCount / Model.Total;
+    var dashOffset = (circumference * (1 - ratio)).ToString("0.0", CultureInfo.InvariantCulture);
+    const string tabOn = "filter-tab min-h-[48px] px-3 py-2 rounded-full bg-primary text-on-primary font-headline text-label-lg";
+    const string tabOff = "filter-tab min-h-[48px] px-3 py-2 rounded-full bg-surface text-on-surface border border-outline font-headline text-label-lg";
+}
+<div class="min-h-screen w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-md">
+    <!-- Header -->
+    <header class="flex flex-col items-center text-center gap-1 pt-2">
+        <p class="font-body text-label-md text-on-surface-muted">@Model.ExamTitle</p>
+        <h1 class="font-headline text-headline-lg text-on-background">Kết quả bài thi</h1>
+    </header>
+
+    <!-- Circular Score Card -->
+    <section class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col items-center gap-gutter-md" aria-label="Tổng điểm">
+        <div class="relative w-36 h-36 flex items-center justify-center">
+            <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" fill="none" class="stroke-primary-container" stroke-width="10"></circle>
+                <circle cx="60" cy="60" r="52" fill="none" class="stroke-primary" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="@dashOffset"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-headline @(Model.Total >= 100 ? "text-headline-lg" : "text-display-lg") text-on-surface tabular-nums">@Model.CorrectCount/@Model.Total</span>
+                <span class="font-body text-label-md text-on-surface-muted">Số câu đúng</span>
+            </div>
+        </div>
+        <p class="font-body text-body-md text-on-surface-muted tabular-nums">Điểm Reading quy đổi ≈ <strong class="font-headline text-on-surface">@Model.Score</strong>/495</p>
+
+        <!-- 3 Stat Tiles -->
+        <div class="w-full grid grid-cols-3 gap-2">
+            <div class="bg-success-container/60 rounded-md p-2.5 flex flex-col items-center text-center gap-1">
+                <i data-lucide="check" class="w-5 h-5 text-success" aria-hidden="true"></i>
+                <span class="font-headline text-label-lg text-on-success-container tabular-nums">Đúng @Model.CorrectCount</span>
+            </div>
+            <div class="bg-error-container/60 rounded-md p-2.5 flex flex-col items-center text-center gap-1">
+                <i data-lucide="x" class="w-5 h-5 text-error" aria-hidden="true"></i>
+                <span class="font-headline text-label-lg text-on-error-container tabular-nums">Sai @Model.WrongCount</span>
+            </div>
+            <div class="bg-surface-container rounded-md p-2.5 flex flex-col items-center text-center gap-1">
+                <i data-lucide="minus" class="w-5 h-5 text-on-surface-muted" aria-hidden="true"></i>
+                <span class="font-headline text-label-lg text-on-surface-muted tabular-nums">Bỏ qua @Model.SkippedCount</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <nav aria-label="Lọc danh sách câu hỏi" class="grid grid-cols-3 gap-2">
+        <button type="button" data-filter="all" aria-pressed="true" class="@tabOn"><span>Tất cả</span></button>
+        <button type="button" data-filter="wrong" aria-pressed="false" class="@tabOff"><span>Sai</span></button>
+        <button type="button" data-filter="skipped" aria-pressed="false" class="@tabOff"><span>Bỏ qua</span></button>
+    </nav>
+
+    <!-- Question Review List -->
+    <main id="review-list" class="flex flex-col gap-2.5">
+        @foreach (var item in Model.Items)
+        {
+            <article data-status="@item.Status" class="review-item bg-surface border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                    <h2 class="font-headline text-title-md text-on-surface tabular-nums">Câu @item.Number · Part @item.Part</h2>
+                    <p class="font-body text-body-md text-on-surface-muted">Bạn chọn: @(item.SelectedLabel ?? "–") · Đáp án: @item.CorrectLabel</p>
+                </div>
+                @switch (item.Status)
+                {
+                    case "correct":
+                        <span class="w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center shrink-0" aria-label="Đúng">
+                            <i data-lucide="check" class="w-5 h-5" aria-hidden="true"></i>
+                        </span>
+                        break;
+                    case "wrong":
+                        <span class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-label="Sai">
+                            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+                        </span>
+                        break;
+                    default:
+                        <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface-muted flex items-center justify-center shrink-0" aria-label="Bỏ qua">
+                            <i data-lucide="minus" class="w-5 h-5" aria-hidden="true"></i>
+                        </span>
+                        break;
+                }
+            </article>
+        }
+        <p id="empty-filter" hidden class="text-center font-body text-body-md text-on-surface-muted py-gutter-md">Không có câu nào.</p>
+    </main>
+
+    <!-- Bottom Action -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-outline px-page-margin py-3">
+        <a href="@Url.Action("Index")" class="w-full min-h-[48px] px-6 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span>Về danh sách đề</span>
+        </a>
+    </div>
+</div>
+
+@section scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.filter-tab');
+        const items = document.querySelectorAll('.review-item');
+        const empty = document.getElementById('empty-filter');
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const filter = tab.dataset.filter;
+                tabs.forEach((t) => {
+                    const active = t === tab;
+                    t.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    t.className = active ? '@tabOn' : '@tabOff';
+                });
+                let visible = 0;
+                items.forEach((item) => {
+                    item.hidden = filter !== 'all' && item.dataset.status !== filter;
+                    if (!item.hidden) visible++;
+                });
+                empty.hidden = visible > 0;
+            });
+        });
+    });
+</script>
+}

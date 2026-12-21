@@ -1,0 +1,97 @@
+@using Abp.Web.Security.AntiForgery
+@using TOEIC.Sessions
+@inject IAbpAntiForgeryManager AbpAntiForgeryManager
+@inject ISessionAppService SessionAppService
+@{
+    AbpAntiForgeryManager.SetCookie(Context);
+    var login = await SessionAppService.GetCurrentLoginInformations();
+    var displayName = login.User == null ? "" : $"{login.User.Surname} {login.User.Name}".Trim();
+    string nav = ViewBag.Nav ?? "exams";
+
+    string NavClass(string key) => key == nav
+        ? "flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change"
+        : "flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@(ViewBag.Title ?? "Đề thi") — TOEIC Reading LMS</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="~/toeic/tailwind.lecturer.js" asp-append-version="true"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="~/toeic/toeic.js" asp-append-version="true"></script>
+    <style>[hidden] { display: none !important; }</style>
+    @RenderSection("head", required: false)
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+<div class="min-h-screen flex bg-background">
+    <!-- Sidebar Trái -->
+    <aside class="w-64 shrink-0 min-h-screen bg-surface border-r border-outline-variant flex flex-col justify-between p-gutter-md sticky top-0 h-screen">
+        <div>
+            <div class="flex items-center gap-gutter-sm px-2 py-2">
+                <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-headline text-title-md text-on-surface">TOEIC Reading</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Hệ thống LMS</span>
+                </div>
+            </div>
+            <nav aria-label="Điều hướng chính" class="flex flex-col gap-1 mt-6">
+                <a href="@Url.Action("Statistics", "Exams")" class="@NavClass("overview")">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg">Tổng quan</span>
+                </a>
+                <a href="@Url.Action("Index", "Exams")" class="@NavClass("exams")" aria-current="@(nav == "exams" ? "page" : null)">
+                    <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg">Đề thi</span>
+                </a>
+                <a href="@Url.Action("Import", "Exams")" class="@NavClass("import")" aria-current="@(nav == "import" ? "page" : null)">
+                    <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg">Import đề</span>
+                </a>
+                <a href="@Url.Action("Statistics", "Exams")" class="@NavClass("stats")" aria-current="@(nav == "stats" ? "page" : null)">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg">Thống kê</span>
+                </a>
+            </nav>
+        </div>
+        <div class="pt-gutter-md border-t border-outline-variant">
+            <a href="@Url.Action("Logout", "Account")" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg">Đăng xuất</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Khung nội dung bên phải -->
+    <div class="flex-1 min-w-0 flex flex-col">
+        <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between sticky top-0 z-10">
+            @if (IsSectionDefined("headerLeft"))
+            {
+                @RenderSection("headerLeft")
+            }
+            else
+            {
+                <span class="font-label text-label-lg text-on-surface-variant">@ViewBag.HeaderText</span>
+            }
+            <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-md">Khoa Ngoại ngữ</span>
+                <div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+                    <i data-lucide="user-circle" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg text-on-surface">@displayName</span>
+                </div>
+            </div>
+        </header>
+
+        @RenderBody()
+    </div>
+</div>
+@RenderSection("scripts", required: false)
+</body>
+</html>

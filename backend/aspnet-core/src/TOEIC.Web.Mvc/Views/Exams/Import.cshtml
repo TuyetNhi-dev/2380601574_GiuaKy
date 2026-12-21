@@ -1,0 +1,180 @@
+@{
+    Layout = "~/Views/Shared/_LecturerLayout.cshtml";
+    ViewBag.Title = "Import đề";
+    ViewBag.Nav = "import";
+    ViewBag.HeaderText = "Import đề thi từ Word (.docx)";
+}
+<main class="flex-1 p-page-margin flex flex-col gap-gutter-md max-w-5xl">
+    <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Import đề</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Tải lên tệp Word để hệ thống tự động phân tích cấu trúc Part 5, Part 6, Part 7 và kiểm tra tính hợp lệ.</p>
+    </div>
+
+    <!-- Vùng kéo thả .docx -->
+    <section class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <label id="drop-zone" for="docx-upload" class="border-2 border-dashed border-outline-variant hover:border-primary bg-surface-container-low rounded-md p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-primary-tint text-primary flex items-center justify-center">
+                <i data-lucide="file-up" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <p class="font-title text-title-md text-on-surface">Kéo thả file .docx vào đây hoặc nhấn để chọn tệp</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Chỉ nhận file .docx có tags theo định dạng bên dưới (tối đa 10 MB)</p>
+            <input id="docx-upload" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only">
+        </label>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div id="file-chip" hidden class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container-low border border-outline-variant">
+                <i data-lucide="file-text" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span id="file-name" class="font-mono text-mono-md text-on-surface"></span>
+                <span id="file-size" class="font-body text-body-sm text-on-surface-variant tabular-nums"></span>
+            </div>
+            <span id="no-file" class="font-body text-body-sm text-on-surface-variant">Chưa chọn tệp nào.</span>
+            <button id="check-btn" type="button" disabled class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <i data-lucide="upload-cloud" class="w-4 h-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg">Tải lên và kiểm tra</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Trạng thái lỗi kiểm tra định dạng -->
+    <section id="error-box" hidden role="alert" class="bg-error-container border border-error rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-2 text-on-error-container">
+            <i data-lucide="alert-circle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <h2 class="font-title text-title-md text-on-error-container">File chưa hợp lệ – chưa lưu vào hệ thống</h2>
+        </div>
+        <p class="font-body text-body-sm text-on-error-container">Vui lòng sửa các lỗi dưới đây theo đúng vị trí dòng trong file Word và tải lên lại:</p>
+        <ul id="error-list" class="flex flex-col gap-1.5 font-body text-body-md text-on-error-container pl-1"></ul>
+    </section>
+
+    <!-- Trạng thái kiểm tra thành công -->
+    <section id="success-box" hidden role="status" class="bg-success-container border border-success rounded-md shadow-sm p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3 text-on-success-container">
+            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <div>
+                <h2 id="success-title" class="font-title text-title-md text-on-success-container"></h2>
+                <p id="success-sub" class="font-body text-body-sm text-on-success-container"></p>
+            </div>
+        </div>
+        <button id="save-btn" type="button" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="save" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Lưu đề thi</span>
+        </button>
+    </section>
+
+    <!-- Hướng dẫn định dạng -->
+    <details class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg group">
+        <summary class="font-title text-title-md text-on-surface cursor-pointer flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            Định dạng thẻ trong file Word
+        </summary>
+        <div class="mt-gutter-md flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+            <p>Mỗi thẻ đặt ở đầu một đoạn (dòng). Đoạn không có thẻ được nối vào thẻ ngay trước nó.</p>
+            <pre class="font-mono text-mono-md bg-surface-container-low border border-outline-variant rounded p-gutter-md overflow-x-auto text-on-surface">[2380601574_EXAM]TOEIC Reading - Test 3
+[2380601574_DURATION]75
+[2380601574_PART]5
+[2380601574_QUESTION]101. The report must be submitted ------- Friday.
+[2380601574_A]until
+[2380601574_B]during
+[2380601574_C]by
+[2380601574_D]since
+[2380601574_ANSWER]C
+[2380601574_HINT]Dùng "by" để chỉ hạn chót.      (tùy chọn)
+[2380601574_SHUFFLE_Q]YES                       (YES/NO – hoán vị câu)
+[2380601574_SHUFFLE_A]YES                       (YES/NO – hoán vị đáp án)
+[2380601574_PART]6
+[2380601574_GROUP]131-134
+[2380601574_PASSAGE]Questions 131-134 refer to the following article.
+[2380601574_PASSAGE]Five years ago, ... quite -------(131). ...
+[2380601574_QUESTION]131.
+[2380601574_A]...  [2380601574_B]...  [2380601574_C]...  [2380601574_D]...  [2380601574_ANSWER]C
+[2380601574_END_GROUP]
+[2380601574_PART]7
+[2380601574_GROUP]147-148
+...
+[2380601574_END_GROUP]
+[2380601574_END_EXAM]</pre>
+            <p>Hệ thống kiểm tra: thiếu thẻ ANSWER, thiếu đáp án A–D, trùng nội dung, trùng/nhảy số thứ tự câu, câu Part 6–7 không nằm trong GROUP, thiếu END_GROUP/END_EXAM, thẻ sai định dạng. Đề sau khi lưu ở trạng thái <strong>Nháp</strong>.</p>
+        </div>
+    </details>
+</main>
+
+@section scripts {
+<script>
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const input = $('docx-upload'), drop = $('drop-zone');
+    let file = null;
+
+    function formatSize(bytes) {
+        return bytes >= 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+
+    function setFile(f) {
+        if (f && !/\.docx$/i.test(f.name)) { toeic.toast('Chỉ nhận file .docx.', 'error'); return; }
+        file = f || null;
+        $('file-chip').hidden = !file;
+        $('no-file').hidden = !!file;
+        $('check-btn').disabled = !file;
+        $('error-box').hidden = true;
+        $('success-box').hidden = true;
+        if (file) {
+            $('file-name').textContent = file.name;
+            $('file-size').textContent = '(' + formatSize(file.size) + ')';
+        }
+    }
+
+    input.addEventListener('change', () => setFile(input.files[0]));
+    ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => {
+        e.preventDefault(); drop.classList.add('border-primary', 'bg-primary-tint/40');
+    }));
+    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => {
+        e.preventDefault(); drop.classList.remove('border-primary', 'bg-primary-tint/40');
+    }));
+    drop.addEventListener('drop', (e) => setFile(e.dataTransfer.files[0]));
+
+    async function send(save) {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('save', save ? 'true' : 'false');
+        return toeic.api('POST', '@Url.Action("Import")', fd);
+    }
+
+    function showResult(r) {
+        const errs = r.errors || [];
+        $('error-box').hidden = errs.length === 0;
+        $('success-box').hidden = errs.length > 0;
+        if (errs.length) {
+            $('error-list').innerHTML = errs.map((e) => `<li class="flex items-center gap-2">
+                <span class="font-mono text-mono-md px-1.5 py-0.5 rounded bg-surface border border-error/30 shrink-0">Dòng ${e.line}</span>
+                <span>${toeic.escapeHtml(e.message)}</span></li>`).join('');
+        } else {
+            $('success-title').textContent = `Đọc thành công ${r.totalCount} câu – Part 5: ${r.part5Count}, Part 6: ${r.part6Count}, Part 7: ${r.part7Count}`;
+            $('success-sub').textContent = `Đề "${r.title}": tất cả thẻ câu hỏi, đáp án và đoạn văn đều hợp lệ. Sẵn sàng lưu vào ngân hàng đề.`;
+        }
+        toeic.icons();
+    }
+
+    $('check-btn').addEventListener('click', async () => {
+        if (!file) return;
+        $('check-btn').disabled = true;
+        try { showResult(await send(false)); }
+        catch (ex) { toeic.toast(ex.message, 'error'); }
+        finally { $('check-btn').disabled = false; }
+    });
+
+    $('save-btn').addEventListener('click', async () => {
+        if (!file) return;
+        $('save-btn').disabled = true;
+        try {
+            const r = await send(true);
+            if (r.savedExamId) {
+                window.location.href = '@Url.Action("Preview")/' + r.savedExamId;
+                return;
+            }
+            showResult(r);
+        } catch (ex) {
+            toeic.toast(ex.message, 'error');
+        }
+        $('save-btn').disabled = false;
+    });
+})();
+</script>
+}

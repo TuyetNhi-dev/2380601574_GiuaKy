@@ -1,0 +1,145 @@
+@using TOEIC.Web.Views
+@model List<TOEIC.Exams.Dto.ExamListItemDto>
+@{
+    Layout = "~/Views/Shared/_LecturerLayout.cshtml";
+    ViewBag.Title = "Danh sách đề thi";
+    ViewBag.Nav = "exams";
+    ViewBag.HeaderText = "Quản lý ngân hàng đề thi TOEIC Reading";
+}
+<main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Danh sách đề thi</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Quản lý đề thi 100 câu (Part 5 – Part 7), xem trước và xuất bản cho sinh viên.</p>
+        </div>
+        <a href="@Url.Action("Import")" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="file-up" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Import đề từ Word</span>
+        </a>
+    </div>
+
+    <!-- Tìm kiếm & Bộ lọc trạng thái -->
+    <section class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm flex-1">
+            <div class="relative w-80">
+                <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+                <input id="search-input" type="search" placeholder="Tìm kiếm theo tên đề thi..." aria-label="Tìm kiếm theo tên đề thi"
+                       class="w-full pl-9 pr-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+            </div>
+            <select id="status-filter" aria-label="Lọc theo trạng thái" class="px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-tint focus:outline-none">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="published">Đã xuất bản</option>
+                <option value="draft">Nháp</option>
+            </select>
+        </div>
+        <span id="total-text" class="font-body text-body-sm text-on-surface-variant tabular-nums">Tổng cộng: @Model.Count đề thi</span>
+    </section>
+
+    <!-- Bảng dữ liệu -->
+    <section class="w-full overflow-x-auto bg-surface border border-outline-variant rounded-md shadow-sm">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Tên đề</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Số câu</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Thời gian</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Trạng thái</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Ngày tạo</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody id="exam-rows" class="divide-y divide-outline-variant font-body text-body-md">
+            @foreach (var exam in Model)
+            {
+                <tr class="exam-row hover:bg-surface-container-low transition-colors duration-state-change"
+                    data-title="@exam.Title.ToLowerInvariant()" data-status="@(exam.IsPublished ? "published" : "draft")">
+                    <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">@exam.Title</td>
+                    <td class="px-gutter-md py-3 tabular-nums">@exam.QuestionCount</td>
+                    <td class="px-gutter-md py-3 tabular-nums">@exam.DurationMinutes phút</td>
+                    <td class="px-gutter-md py-3">
+                        @if (exam.IsPublished)
+                        {
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span>Đã xuất bản</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md whitespace-nowrap">
+                                <i data-lucide="file-edit" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span>Nháp</span>
+                            </span>
+                        }
+                    </td>
+                    <td class="px-gutter-md py-3 text-on-surface-variant tabular-nums">@exam.CreationTime.ToString("dd/MM/yyyy")</td>
+                    <td class="px-gutter-md py-3 text-right">
+                        <div class="inline-flex items-center gap-1.5">
+                            <a href="@Url.Action("Preview", new { id = exam.Id })" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xem trước</a>
+                            <a href="@Url.Action("Preview", new { id = exam.Id, edit = "first" })" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sửa</a>
+                            @if (exam.IsPublished)
+                            {
+                                <button type="button" data-action="Unpublish" data-id="@exam.Id" data-title="@exam.Title" class="publish-btn px-2.5 py-1.5 rounded text-on-warning-container hover:bg-warning-container font-label text-label-md disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Thu hồi</button>
+                            }
+                            else
+                            {
+                                <button type="button" data-action="Publish" data-id="@exam.Id" data-title="@exam.Title" class="publish-btn px-2.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-light font-label text-label-md disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Xuất bản</button>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+            <tr id="empty-row" @(Model.Count == 0 ? "" : "hidden")>
+                <td colspan="6" class="px-gutter-md py-gutter-xl text-center text-on-surface-variant">
+                    @(Model.Count == 0 ? "Chưa có đề thi nào. Hãy import đề từ file Word." : "Không tìm thấy đề thi phù hợp.")
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+@section scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const search = document.getElementById('search-input');
+        const status = document.getElementById('status-filter');
+        const rows = [...document.querySelectorAll('.exam-row')];
+        const total = document.getElementById('total-text');
+        const empty = document.getElementById('empty-row');
+
+        function applyFilter() {
+            const kw = search.value.trim().toLowerCase();
+            const st = status.value;
+            let n = 0;
+            rows.forEach((r) => {
+                const show = (!kw || r.dataset.title.includes(kw)) && (st === 'all' || r.dataset.status === st);
+                r.hidden = !show;
+                if (show) n++;
+            });
+            total.textContent = `Tổng cộng: ${n} đề thi`;
+            if (rows.length) empty.hidden = n > 0;
+        }
+        search.addEventListener('input', applyFilter);
+        status.addEventListener('change', applyFilter);
+
+        document.querySelectorAll('.publish-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const publish = btn.dataset.action === 'Publish';
+                const msg = publish
+                    ? `Xuất bản đề "${btn.dataset.title}"? Sinh viên sẽ thấy và làm được đề này.`
+                    : `Thu hồi đề "${btn.dataset.title}"? Sinh viên sẽ không thấy đề này nữa.`;
+                if (!confirm(msg)) return;
+                btn.disabled = true;
+                try {
+                    await toeic.api('POST', 'Exam/' + btn.dataset.action, { id: Number(btn.dataset.id) });
+                    location.reload();
+                } catch (ex) {
+                    toeic.toast(ex.message, 'error');
+                    btn.disabled = false;
+                }
+            });
+        });
+    });
+</script>
+}

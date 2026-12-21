@@ -1,0 +1,121 @@
+﻿@using Abp.Authorization.Users
+@model TOEIC.Web.Models.Account.LoginFormViewModel
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+    ViewBag.Title = "Đăng nhập";
+}
+<main class="min-h-screen w-full max-w-[390px] mx-auto px-page-margin pt-gutter-xl pb-gutter-lg flex flex-col justify-center gap-gutter-lg">
+
+    <!-- App Logo & Title -->
+    <header class="flex flex-col items-center text-center gap-3">
+        <div class="w-16 h-16 rounded-lg bg-primary-container border border-outline flex items-center justify-center text-primary">
+            <i data-lucide="book-open-check" class="w-8 h-8" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-background text-balance">TOEIC Reading</h1>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty">Hệ thống luyện thi đọc hiểu 75 phút dành cho sinh viên</p>
+        </div>
+    </header>
+
+    <!-- Login Card -->
+    <section class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Biểu mẫu đăng nhập">
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+
+            <!-- Email Field -->
+            <label class="flex flex-col gap-2">
+                <span class="font-headline text-label-lg text-on-surface">Email</span>
+                <div class="relative flex items-center">
+                    <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+                        <i data-lucide="mail" class="w-5 h-5" aria-hidden="true"></i>
+                    </span>
+                    <input id="email-input" name="usernameOrEmailAddress" type="text" placeholder="sinhvien@university.edu.vn" inputmode="email" autocomplete="username" required autofocus maxlength="@AbpUserBase.MaxEmailAddressLength"
+                           class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-md bg-surface text-on-surface font-body text-body-lg border border-outline placeholder:text-on-surface-muted/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+            </label>
+
+            <!-- Password Field with Show/Hide & Inline Error -->
+            <div class="flex flex-col gap-2">
+                <label for="password-input" class="font-headline text-label-lg text-on-surface">Mật khẩu</label>
+                <div class="relative flex items-center">
+                    <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+                        <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+                    </span>
+                    <input id="password-input" name="Password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required maxlength="@AbpUserBase.MaxPlainPasswordLength" aria-describedby="password-error"
+                           class="w-full min-h-[48px] pl-11 pr-12 py-3 rounded-md bg-surface text-on-surface font-body text-body-lg border border-outline placeholder:text-on-surface-muted/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <button id="toggle-password" type="button" aria-label="Hiện mật khẩu" class="absolute right-0 w-12 h-12 flex items-center justify-center rounded-md text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <i data-lucide="eye" class="w-5 h-5" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <p id="password-error" role="alert" hidden class="flex items-start gap-1.5 font-body text-label-md text-error">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+                    <span id="password-error-text">Mật khẩu chưa đúng. Vui lòng kiểm tra lại.</span>
+                </p>
+            </div>
+
+            <label class="flex items-center gap-2 font-body text-body-md text-on-surface-muted">
+                <input type="checkbox" name="RememberMe" value="true" class="rounded border-outline text-primary focus:ring-primary">
+                <span>Ghi nhớ đăng nhập</span>
+            </label>
+
+            <!-- Primary Login Button -->
+            <button id="login-btn" type="submit" class="w-full min-h-[48px] px-6 py-3 mt-1 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span>Đăng nhập</span>
+            </button>
+        </form>
+    </section>
+
+    <footer class="text-center">
+        <p class="font-body text-label-md text-on-surface-muted">Phiên bản dành cho sinh viên · Chế độ thi tập trung</p>
+    </footer>
+</main>
+
+@section scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('login-form');
+        const email = document.getElementById('email-input');
+        const pwd = document.getElementById('password-input');
+        const toggleBtn = document.getElementById('toggle-password');
+        const err = document.getElementById('password-error');
+        const errText = document.getElementById('password-error-text');
+        const btn = document.getElementById('login-btn');
+
+        function setError(message) {
+            const on = !!message;
+            err.hidden = !on;
+            if (on) errText.textContent = message;
+            pwd.setAttribute('aria-invalid', on ? 'true' : 'false');
+            pwd.classList.toggle('border-2', on);
+            pwd.classList.toggle('border-error', on);
+            pwd.classList.toggle('border', !on);
+            pwd.classList.toggle('border-outline', !on);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const isHidden = pwd.type === 'password';
+            pwd.type = isHidden ? 'text' : 'password';
+            toggleBtn.setAttribute('aria-label', isHidden ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+            toggleBtn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-5 h-5" aria-hidden="true"></i>`;
+            toeic.icons();
+        });
+
+        pwd.addEventListener('input', () => setError(null));
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!email.value.trim()) { email.focus(); return; }
+            if (!pwd.value) { setError('Vui lòng nhập mật khẩu.'); pwd.focus(); return; }
+
+            btn.disabled = true;
+            try {
+                const result = await toeic.api('POST', '@Url.Action("Login", "Account")', new URLSearchParams(new FormData(form)));
+                window.location.href = (result && result.targetUrl) || '/';
+            } catch (ex) {
+                setError('Email hoặc mật khẩu chưa đúng. Vui lòng kiểm tra lại.');
+                btn.disabled = false;
+            }
+        });
+    });
+</script>
+}

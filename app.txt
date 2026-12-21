@@ -1,0 +1,1467 @@
+<!-- Đăng nhập -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — TOEIC Reading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#134E4A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'on-surface': '#134E4A',
+        'surface-container': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#CCE7E3',
+        'accent': '#D97706',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#92400E',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'error': '#DC2626',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-xl pb-gutter-lg flex flex-col justify-center gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Logo & Title -->
+    <header class="flex flex-col items-center text-center gap-3">
+      <div class="w-16 h-16 rounded-lg bg-primary-container border border-outline flex items-center justify-center text-primary">
+        <i data-lucide="book-open-check" class="w-8 h-8" aria-hidden="true"></i>
+      </div>
+      <div class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background text-balance">
+          TOEIC Reading
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+          Hệ thống luyện thi đọc hiểu 75 phút dành cho sinh viên
+        </p>
+      </div>
+    </header>
+
+    <!-- Login Card -->
+    <section class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Biểu mẫu đăng nhập">
+      <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+
+        <!-- Email Field -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Email</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+              <i data-lucide="mail" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <input id="email-input" type="email" value="nhi.nguyen@student.edu.vn" placeholder="sinhvien@university.edu.vn" inputmode="email" autocomplete="email" class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-md bg-surface text-on-surface font-body text-body-lg border border-outline placeholder:text-on-surface-muted/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+        </label>
+
+        <!-- Password Field with Show/Hide & Inline Error -->
+        <div data-component-id="input-field-error" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-2">
+          <label for="password-input" data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Mật khẩu</label>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+              <i data-lucide="lock" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <input id="password-input" type="password" value="toeic123" placeholder="Nhập mật khẩu" autocomplete="current-password" aria-invalid="true" aria-describedby="password-error" class="w-full min-h-[48px] pl-11 pr-12 py-3 rounded-md bg-surface text-on-surface font-body text-body-lg border-2 border-error placeholder:text-on-surface-muted/60 focus:outline-none focus:ring-2 focus:ring-error/20">
+            <button id="toggle-password" type="button" aria-label="Hiện mật khẩu" class="absolute right-0 w-12 h-12 flex items-center justify-center rounded-md text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <i id="eye-icon" data-lucide="eye" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p id="password-error" role="alert" data-design-text-token="label-md" class="flex items-start gap-1.5 font-body text-label-md text-error">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span>Mật khẩu chưa đúng. Vui lòng kiểm tra lại.</span>
+          </p>
+        </div>
+
+        <!-- Primary Login Button -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[48px] px-6 py-3 mt-1 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Đăng nhập</span>
+        </button>
+
+      </form>
+    </section>
+
+    <footer class="text-center">
+      <p data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">
+        Phiên bản dành cho sinh viên · Chế độ thi tập trung
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleBtn = document.getElementById('toggle-password');
+      const pwdInput = document.getElementById('password-input');
+      const pwdError = document.getElementById('password-error');
+      const loginForm = document.getElementById('login-form');
+
+      if (toggleBtn && pwdInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = pwdInput.type === 'password';
+          pwdInput.type = isHidden ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+          toggleBtn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-5 h-5" aria-hidden="true"></i>`;
+          lucide.createIcons();
+        });
+      }
+
+      if (pwdInput && pwdError) {
+        pwdInput.addEventListener('input', () => {
+          if (pwdInput.value.length >= 6) {
+            pwdInput.removeAttribute('aria-invalid');
+            pwdInput.classList.remove('border-2', 'border-error');
+            pwdInput.classList.add('border', 'border-outline');
+            pwdError.hidden = true;
+          }
+        });
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (pwdInput.value.trim().length < 6) {
+            pwdInput.setAttribute('aria-invalid', 'true');
+            pwdInput.classList.add('border-2', 'border-error');
+            pwdInput.classList.remove('border', 'border-outline');
+            pwdError.hidden = false;
+          } else {
+            pwdInput.removeAttribute('aria-invalid');
+            pwdInput.classList.remove('border-2', 'border-error');
+            pwdInput.classList.add('border', 'border-outline');
+            pwdError.hidden = true;
+          }
+        });
+      }
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Danh sách đề thi -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách đề thi — TOEIC Reading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#134E4A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'on-surface': '#134E4A',
+        'surface-container': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#CCE7E3',
+        'accent': '#D97706',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#92400E',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'error': '#DC2626',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Greeting Header -->
+    <header class="flex items-center justify-between gap-3 pt-2 pb-1">
+      <div class="flex flex-col gap-0.5">
+        <p data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">
+          TOEIC Reading · 75 phút
+        </p>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">
+          Xin chào, Nhi
+        </h1>
+      </div>
+      <div class="w-12 h-12 rounded-full bg-primary-container border border-outline flex items-center justify-center text-primary shrink-0" aria-hidden="true">
+        <i data-lucide="user" class="w-5 h-5"></i>
+      </div>
+    </header>
+
+    <!-- Section Title -->
+    <div class="flex items-center justify-between">
+      <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+        Danh sách đề thi
+      </h2>
+      <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted tabular-nums">
+        4 đề thi
+      </span>
+    </div>
+
+    <!-- Exam List -->
+    <main class="flex flex-col gap-3">
+
+      <!-- Exam Card 1: Chưa làm -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-3">
+        <header class="flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface text-balance">
+              ETS TOEIC 2024 – Đề 01
+            </h3>
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-muted shrink-0">
+              <i data-lucide="circle-dashed" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Chưa làm</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="flex items-center gap-1.5 font-body text-body-md text-on-surface-muted tabular-nums">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>100 câu · 75 phút</span>
+          </p>
+        </header>
+        <footer>
+          <button type="button" data-exam-title="ETS TOEIC 2024 – Đề 01" class="start-exam-btn w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Bắt đầu thi</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Exam Card 2: Đã làm – 82/100 -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-3">
+        <header class="flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface text-balance">
+              ETS TOEIC 2024 – Đề 02
+            </h3>
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container shrink-0">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-body text-label-md tabular-nums">Đã làm – 82/100</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="flex items-center gap-1.5 font-body text-body-md text-on-surface-muted tabular-nums">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>100 câu · 75 phút</span>
+          </p>
+        </header>
+        <footer>
+          <button type="button" data-exam-title="ETS TOEIC 2024 – Đề 02" class="start-exam-btn w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Bắt đầu thi</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Exam Card 3: Chưa làm -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-3">
+        <header class="flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface text-balance">
+              Đề thi thử Học kỳ 1 – Đề 03
+            </h3>
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-muted shrink-0">
+              <i data-lucide="circle-dashed" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Chưa làm</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="flex items-center gap-1.5 font-body text-body-md text-on-surface-muted tabular-nums">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>100 câu · 75 phút</span>
+          </p>
+        </header>
+        <footer>
+          <button type="button" data-exam-title="Đề thi thử Học kỳ 1 – Đề 03" class="start-exam-btn w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Bắt đầu thi</span>
+          </button>
+        </footer>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- Confirm Bottom Sheet -->
+  <div id="confirm-sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-background/40 flex items-end justify-center">
+    <section id="confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full max-w-[390px] bg-surface rounded-t-xl border-t border-outline p-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+      <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex flex-col gap-1">
+          <h2 id="sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            ETS TOEIC 2024 – Đề 01
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+            Bài thi 75 phút, tự nộp khi hết giờ
+          </p>
+        </div>
+        <button id="close-sheet-btn" type="button" aria-label="Đóng" class="w-12 h-12 -mr-2 -mt-2 flex items-center justify-center rounded-md text-on-surface-muted hover:bg-surface-container">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="bg-surface-container rounded-lg p-gutter-md flex items-center gap-3">
+        <i data-lucide="clock" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          100 câu (Part 5, 6, 7) · Đồng hồ đếm ngược liên tục
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button id="cancel-sheet-btn" type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-surface text-on-surface border border-outline font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Hủy</span>
+        </button>
+        <button id="confirm-start-btn" type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Bắt đầu</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const backdrop = document.getElementById('confirm-sheet-backdrop');
+      const sheetTitle = document.getElementById('sheet-title');
+      const closeBtn = document.getElementById('close-sheet-btn');
+      const cancelBtn = document.getElementById('cancel-sheet-btn');
+
+      document.querySelectorAll('.start-exam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-exam-title') || 'Bài thi TOEIC Reading';
+          if (sheetTitle) sheetTitle.textContent = title;
+          if (backdrop) backdrop.hidden = false;
+        });
+      });
+
+      [closeBtn, cancelBtn].forEach((el) => {
+        if (el) el.addEventListener('click', () => { if (backdrop) backdrop.hidden = true; });
+      });
+
+      if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.hidden = true;
+        });
+      }
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Làm bài -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Làm bài — TOEIC Reading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#134E4A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'on-surface': '#134E4A',
+        'surface-container': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#CCE7E3',
+        'accent': '#D97706',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#92400E',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'error': '#DC2626',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-page-margin py-2.5 flex items-center justify-between gap-2">
+      <!-- Countdown Timer -->
+      <div id="timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+        <i id="timer-icon" data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+        <span id="timer-text" data-design-text-token="label-lg" class="font-headline text-label-lg tabular-nums">74:59</span>
+        <span id="timer-warning" hidden data-design-text-token="label-md" class="font-body text-label-md text-on-accent-container">Còn 5 phút</span>
+      </div>
+
+      <!-- Progress -->
+      <span id="progress-text" data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted tabular-nums">
+        Đã làm 37/100
+      </span>
+
+      <!-- Submit Button -->
+      <button type="button" class="min-h-[48px] px-4 py-2 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center shrink-0 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-lg">Nộp bài</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Exam Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-24">
+
+      <!-- Part & Question Label -->
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-primary">
+          Part 6 · Câu 131
+        </span>
+        <button id="demo-warning-btn" type="button" class="min-h-[48px] px-2 text-label-md text-on-surface-muted underline decoration-outline underline-offset-4">
+          <span data-design-text-token="label-md">Thử cảnh báo 5 phút</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Passage Card (16px English text) -->
+      <section aria-label="Đoạn văn đọc hiểu" class="bg-surface-container border border-outline rounded-lg p-gutter-md max-h-[210px] overflow-y-auto flex flex-col gap-3">
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+          <strong class="font-semibold">To:</strong> All Marketing Staff<br>
+          <strong class="font-semibold">From:</strong> David Chen, Director<br>
+          <strong class="font-semibold">Subject:</strong> Quarterly Strategy Meeting
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+          Please be advised that our quarterly strategy meeting originally scheduled for Thursday morning <strong class="font-headline text-primary">[131]</strong> to Friday afternoon at 2:00 P.M. in Conference Room B.
+        </p>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+          All team leads are asked to submit their updated campaign metrics by Wednesday at 5:00 P.M. so the slides can be finalized before the session begins.
+        </p>
+      </section>
+
+      <!-- Question Prompt -->
+      <section aria-label="Câu hỏi và lựa chọn" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+            Chọn đáp án đúng cho vị trí [131]:
+          </h2>
+          <span id="clear-hint" data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">
+            Nhấn lại để bỏ chọn
+          </span>
+        </div>
+
+        <!-- Option Cards A–D -->
+        <div id="options-group" role="radiogroup" aria-label="Các lựa chọn A đến D" class="flex flex-col gap-2.5">
+
+          <button type="button" role="radio" aria-checked="false" data-option="A" class="option-card w-full min-h-[56px] bg-surface border border-outline rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 text-left transition-colors duration-state-change ease-state-change hover:bg-primary-container/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-3">
+              <span class="option-badge w-8 h-8 rounded-full border border-outline bg-surface text-on-surface flex items-center justify-center font-headline text-label-lg shrink-0">A</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">will reschedule</span>
+            </div>
+            <i data-lucide="circle" class="option-icon w-5 h-5 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <!-- Selected State Example (Option B) -->
+          <button type="button" role="radio" aria-checked="true" data-option="B" class="option-card w-full min-h-[56px] bg-primary-container/50 border-2 border-primary rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-3">
+              <span class="option-badge w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">B</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">has been rescheduled</span>
+            </div>
+            <i data-lucide="check-circle-2" class="option-icon w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-option="C" class="option-card w-full min-h-[56px] bg-surface border border-outline rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 text-left transition-colors duration-state-change ease-state-change hover:bg-primary-container/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-3">
+              <span class="option-badge w-8 h-8 rounded-full border border-outline bg-surface text-on-surface flex items-center justify-center font-headline text-label-lg shrink-0">C</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">rescheduling</span>
+            </div>
+            <i data-lucide="circle" class="option-icon w-5 h-5 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-option="D" class="option-card w-full min-h-[56px] bg-surface border border-outline rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 text-left transition-colors duration-state-change ease-state-change hover:bg-primary-container/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-3">
+              <span class="option-badge w-8 h-8 rounded-full border border-outline bg-surface text-on-surface flex items-center justify-center font-headline text-label-lg shrink-0">D</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">to reschedule</span>
+            </div>
+            <i data-lucide="circle" class="option-icon w-5 h-5 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          </button>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav aria-label="Điều hướng câu hỏi" class="sticky bottom-0 z-30 bg-surface border-t border-outline px-page-margin py-2.5 flex items-center justify-between gap-2">
+      <button type="button" class="min-h-[48px] px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline font-headline text-label-lg inline-flex items-center justify-center gap-1.5 hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg">Câu trước</span>
+      </button>
+
+      <button type="button" aria-label="Mở danh sách câu hỏi" class="min-h-[48px] min-w-[48px] px-3 py-2.5 rounded-md bg-surface-container text-on-surface border border-outline inline-flex items-center justify-center gap-1.5 hover:bg-primary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <i data-lucide="layout-grid" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+      </button>
+
+      <button type="button" class="min-h-[48px] px-4 py-2.5 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-1.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-lg">Câu sau</span>
+        <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const optionCards = document.querySelectorAll('.option-card');
+      const progressText = document.getElementById('progress-text');
+      const clearHint = document.getElementById('clear-hint');
+      let selected = 'B';
+
+      function renderOptions() {
+        optionCards.forEach((card) => {
+          const opt = card.getAttribute('data-option');
+          const badge = card.querySelector('.option-badge');
+          const isSelected = opt === selected;
+
+          card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            card.className = 'option-card w-full min-h-[56px] bg-primary-container/50 border-2 border-primary rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            badge.className = 'option-badge w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0';
+            card.querySelector('.option-icon')?.remove();
+            card.insertAdjacentHTML('beforeend', '<i data-lucide="check-circle-2" class="option-icon w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>');
+          } else {
+            card.className = 'option-card w-full min-h-[56px] bg-surface border border-outline rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 text-left transition-colors duration-state-change ease-state-change hover:bg-primary-container/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            badge.className = 'option-badge w-8 h-8 rounded-full border border-outline bg-surface text-on-surface flex items-center justify-center font-headline text-label-lg shrink-0';
+            card.querySelector('.option-icon')?.remove();
+            card.insertAdjacentHTML('beforeend', '<i data-lucide="circle" class="option-icon w-5 h-5 text-on-surface-muted shrink-0" aria-hidden="true"></i>');
+          }
+        });
+        lucide.createIcons();
+        if (progressText) {
+          progressText.textContent = selected ? 'Đã làm 37/100' : 'Đã làm 36/100';
+        }
+        if (clearHint) {
+          clearHint.textContent = selected ? 'Nhấn lại để bỏ chọn' : 'Chưa chọn đáp án';
+        }
+      }
+
+      optionCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const opt = card.getAttribute('data-option');
+          // Tapping the same option again clears the choice ("Bỏ chọn")
+          selected = selected === opt ? null : opt;
+          renderOptions();
+        });
+      });
+
+      const demoWarningBtn = document.getElementById('demo-warning-btn');
+      const timerBadge = document.getElementById('timer-badge');
+      const timerText = document.getElementById('timer-text');
+      const timerWarning = document.getElementById('timer-warning');
+      let isWarning = false;
+
+      if (demoWarningBtn) {
+        demoWarningBtn.addEventListener('click', () => {
+          isWarning = !isWarning;
+          if (isWarning) {
+            timerBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-container text-on-accent-container';
+            timerText.textContent = '04:58';
+            timerWarning.hidden = false;
+            demoWarningBtn.querySelector('span').textContent = 'Khôi phục 74:59';
+          } else {
+            timerBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container';
+            timerText.textContent = '74:59';
+            timerWarning.hidden = true;
+            demoWarningBtn.querySelector('span').textContent = 'Thử cảnh báo 5 phút';
+          }
+        });
+      }
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Danh sách câu -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách câu — TOEIC Reading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#134E4A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'on-surface': '#134E4A',
+        'surface-container': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#CCE7E3',
+        'accent': '#D97706',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#92400E',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'error': '#DC2626',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background Exam Header (covered by scrim) -->
+    <header class="bg-surface border-b border-outline px-page-margin py-2.5 flex items-center justify-between gap-2" aria-hidden="true">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+        <i data-lucide="clock" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg tabular-nums">74:59</span>
+      </div>
+      <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted tabular-nums">Đã làm 37/100</span>
+      <span class="min-h-[48px] px-4 py-2 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center">Nộp bài</span>
+    </header>
+
+    <!-- Scrim + Bottom Sheet -->
+    <div class="fixed inset-0 z-40 bg-on-background/40 pt-14 flex flex-col justify-end items-center">
+      <section role="dialog" aria-modal="true" aria-labelledby="grid-sheet-title" class="w-full max-w-[390px] bg-surface rounded-t-xl border-t border-outline px-page-margin pt-3 pb-gutter-lg flex flex-col gap-gutter-md">
+        <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+        <!-- Sheet Header -->
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex flex-col">
+            <h1 id="grid-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Danh sách câu (101–200)
+            </h1>
+            <p data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted tabular-nums">
+              Đã làm 37/100 · Đang xem câu 131
+            </p>
+          </div>
+          <button type="button" aria-label="Đóng danh sách câu" class="w-12 h-12 -mr-2 flex items-center justify-center rounded-md text-on-surface-muted hover:bg-surface-container">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <!-- Legend -->
+        <div class="bg-surface-container rounded-lg p-3 flex flex-wrap items-center justify-between gap-3" aria-label="Chú thích trạng thái câu hỏi">
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-sm bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Đã làm</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-sm bg-surface border border-outline inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Chưa làm</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-sm bg-surface border border-outline ring-2 ring-primary ring-offset-1 inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Đang xem</span>
+          </div>
+        </div>
+
+        <!-- 101-200 Question Grid (rendered dynamically for all 100 questions) -->
+        <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-[480px] overflow-y-auto p-1" role="grid" aria-label="Lưới câu hỏi từ 101 đến 200">
+        </div>
+
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('question-grid');
+      if (!grid) return;
+
+      // 37 answered questions (101..130, 132..138), current = 131
+      const answeredSet = new Set();
+      for (let q = 101; q <= 130; q++) answeredSet.add(q);
+      for (let q = 132; q <= 138; q++) answeredSet.add(q);
+      let currentQ = 131;
+
+      function renderGrid() {
+        grid.innerHTML = '';
+        for (let q = 101; q <= 200; q++) {
+          const isAnswered = answeredSet.has(q);
+          const isCurrent = q === currentQ;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `Câu ${q}${isAnswered ? ', đã làm' : ', chưa làm'}${isCurrent ? ', đang xem' : ''}`);
+
+          let classes = 'min-h-[48px] rounded-sm font-headline text-label-md tabular-nums flex flex-col items-center justify-center gap-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none ';
+          if (isAnswered) {
+            classes += 'bg-primary text-on-primary ';
+          } else {
+            classes += 'bg-surface text-on-surface border border-outline ';
+          }
+          if (isCurrent) {
+            classes += 'ring-2 ring-primary ring-offset-2 ';
+          }
+          btn.className = classes;
+
+          if (isAnswered) {
+            btn.innerHTML = `<span data-design-text-token="label-md">${q}</span><i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>`;
+          } else {
+            btn.innerHTML = `<span data-design-text-token="label-md">${q}</span>`;
+          }
+
+          btn.addEventListener('click', () => {
+            currentQ = q;
+            renderGrid();
+          });
+          grid.appendChild(btn);
+        }
+        lucide.createIcons();
+      }
+
+      renderGrid();
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Xác nhận nộp bài -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xác nhận nộp bài — TOEIC Reading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#134E4A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'on-surface': '#134E4A',
+        'surface-container': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#CCE7E3',
+        'accent': '#D97706',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#92400E',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'error': '#DC2626',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background Exam Header -->
+    <header class="bg-surface border-b border-outline px-page-margin py-2.5 flex items-center justify-between gap-2">
+      <div id="bg-timer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+        <i data-lucide="clock" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+        <span id="bg-timer-text" data-design-text-token="label-lg" class="font-headline text-label-lg tabular-nums">12:40</span>
+      </div>
+      <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted tabular-nums">Đã làm 88/100</span>
+      <span class="min-h-[48px] px-4 py-2 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center">Nộp bài</span>
+    </header>
+
+    <!-- Background Exam Content (Locked when time-up) -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-3 opacity-50 pointer-events-none select-none" aria-hidden="true">
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-primary">Part 7 · Câu 188</span>
+      <div class="bg-surface-container border border-outline rounded-lg p-gutter-md">
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+          Customers who register before May 15 will receive a 20% discount on annual memberships.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <div class="min-h-[56px] bg-surface border border-outline rounded-lg px-4 py-3 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full border border-outline flex items-center justify-center font-headline text-label-lg">A</span>
+          <span class="font-body text-body-lg">Before May 15</span>
+        </div>
+        <div class="min-h-[56px] bg-surface border border-outline rounded-lg px-4 py-3 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full border border-outline flex items-center justify-center font-headline text-label-lg">B</span>
+          <span class="font-body text-body-lg">After May 30</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scrim + Centered Dialog Overlay -->
+    <div class="fixed inset-0 z-40 bg-on-background/40 flex flex-col items-center justify-center p-page-margin gap-4">
+
+      <!-- State Switcher Pill (Confirm vs Time-Up) -->
+      <div class="bg-surface border border-outline rounded-full p-1 flex items-center gap-1" role="tablist" aria-label="Chuyển trạng thái hộp thoại">
+        <button id="tab-confirm" type="button" role="tab" aria-selected="true" class="min-h-[48px] px-4 py-2 rounded-full bg-primary text-on-primary font-headline text-label-md">
+          <span data-design-text-token="label-md">Xác nhận nộp</span>
+        </button>
+        <button id="tab-timeup" type="button" role="tab" aria-selected="false" class="min-h-[48px] px-4 py-2 rounded-full bg-surface text-on-surface-muted font-headline text-label-md">
+          <span data-design-text-token="label-md">Hết giờ (khóa)</span>
+        </button>
+      </div>
+
+      <!-- Dialog 1: Xác nhận nộp bài -->
+      <section id="dialog-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="w-full max-w-[358px] bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="send" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h1 id="confirm-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Xác nhận nộp bài
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Bạn còn 12 câu chưa làm. Bạn có chắc muốn nộp bài?
+            </p>
+          </div>
+        </header>
+
+        <footer class="grid grid-cols-2 gap-3 pt-1">
+          <button type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-surface text-on-surface border border-outline font-headline text-label-lg hover:bg-surface-container">
+            <span data-design-text-token="label-lg">Làm tiếp</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg hover:opacity-95">
+            <span data-design-text-token="label-lg">Nộp bài</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- Dialog 2: Time-Up State (Auto-submitted & options locked) -->
+      <section id="dialog-timeup" hidden role="alertdialog" aria-modal="true" aria-labelledby="timeup-title" class="w-full max-w-[358px] bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+            <i data-lucide="alarm-clock-off" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h1 id="timeup-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Hết giờ làm bài
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Đã hết giờ – bài làm đã được tự động nộp
+            </p>
+          </div>
+        </header>
+
+        <div class="bg-surface-container rounded-md px-3 py-2.5 flex items-center gap-2 text-on-surface-muted">
+          <i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-body text-label-md">Các đáp án đã được khóa</span>
+        </div>
+
+        <footer>
+          <button type="button" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg hover:opacity-95">
+            <span data-design-text-token="label-lg">Xem kết quả</span>
+          </button>
+        </footer>
+      </section>
+
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabConfirm = document.getElementById('tab-confirm');
+      const tabTimeup = document.getElementById('tab-timeup');
+      const dialogConfirm = document.getElementById('dialog-confirm');
+      const dialogTimeup = document.getElementById('dialog-timeup');
+      const bgTimer = document.getElementById('bg-timer');
+      const bgTimerText = document.getElementById('bg-timer-text');
+
+      function showState(mode) {
+        const isConfirm = mode === 'confirm';
+        dialogConfirm.hidden = !isConfirm;
+        dialogTimeup.hidden = isConfirm;
+
+        tabConfirm.setAttribute('aria-selected', isConfirm ? 'true' : 'false');
+        tabTimeup.setAttribute('aria-selected', isConfirm ? 'false' : 'true');
+
+        tabConfirm.className = isConfirm
+          ? 'min-h-[48px] px-4 py-2 rounded-full bg-primary text-on-primary font-headline text-label-md'
+          : 'min-h-[48px] px-4 py-2 rounded-full bg-surface text-on-surface-muted font-headline text-label-md';
+
+        tabTimeup.className = !isConfirm
+          ? 'min-h-[48px] px-4 py-2 rounded-full bg-primary text-on-primary font-headline text-label-md'
+          : 'min-h-[48px] px-4 py-2 rounded-full bg-surface text-on-surface-muted font-headline text-label-md';
+
+        if (bgTimer && bgTimerText) {
+          bgTimerText.textContent = isConfirm ? '12:40' : '00:00';
+          bgTimer.className = isConfirm
+            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container'
+            : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-container text-on-accent-container';
+        }
+      }
+
+      tabConfirm.addEventListener('click', () => showState('confirm'));
+      tabTimeup.addEventListener('click', () => showState('timeup'));
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Kết quả -->
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả — TOEIC Reading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#134E4A',
+        'background': '#F0FDFA',
+        'on-background': '#134E4A',
+        'surface': '#FFFFFF',
+        'on-surface': '#134E4A',
+        'surface-container': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'outline': '#CCE7E3',
+        'accent': '#D97706',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#92400E',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'error': '#DC2626',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col items-center text-center gap-1 pt-2">
+      <p data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">
+        ETS TOEIC 2024 – Đề 02
+      </p>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">
+        Kết quả bài thi
+      </h1>
+    </header>
+
+    <!-- Circular Score Card -->
+    <section class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col items-center gap-gutter-md" aria-label="Tổng điểm">
+      <div class="relative w-36 h-36 flex items-center justify-center">
+        <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" class="stroke-primary-container" stroke-width="10"></circle>
+          <!-- 82% of 2*PI*52 (~326.7) => dashoffset ~58.8 -->
+          <circle cx="60" cy="60" r="52" fill="none" class="stroke-primary" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="58.8"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">82/100</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">Số câu đúng</span>
+        </div>
+      </div>
+
+      <!-- 3 Stat Tiles -->
+      <div class="w-full grid grid-cols-3 gap-2">
+        <div class="bg-success-container/60 rounded-md p-2.5 flex flex-col items-center text-center gap-1">
+          <i data-lucide="check" class="w-5 h-5 text-success" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-success-container tabular-nums">Đúng 82</span>
+        </div>
+        <div class="bg-error-container/60 rounded-md p-2.5 flex flex-col items-center text-center gap-1">
+          <i data-lucide="x" class="w-5 h-5 text-error" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-error-container tabular-nums">Sai 13</span>
+        </div>
+        <div class="bg-surface-container rounded-md p-2.5 flex flex-col items-center text-center gap-1">
+          <i data-lucide="minus" class="w-5 h-5 text-on-surface-muted" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface-muted tabular-nums">Bỏ qua 5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <nav aria-label="Lọc danh sách câu hỏi" class="grid grid-cols-3 gap-2">
+      <button type="button" data-filter="all" aria-pressed="true" class="filter-tab min-h-[48px] px-3 py-2 rounded-full bg-primary text-on-primary font-headline text-label-lg">
+        <span data-design-text-token="label-lg">Tất cả</span>
+      </button>
+      <button type="button" data-filter="wrong" aria-pressed="false" class="filter-tab min-h-[48px] px-3 py-2 rounded-full bg-surface text-on-surface border border-outline font-headline text-label-lg">
+        <span data-design-text-token="label-lg">Sai</span>
+      </button>
+      <button type="button" data-filter="skipped" aria-pressed="false" class="filter-tab min-h-[48px] px-3 py-2 rounded-full bg-surface text-on-surface border border-outline font-headline text-label-lg">
+        <span data-design-text-token="label-lg">Bỏ qua</span>
+      </button>
+    </nav>
+
+    <!-- Question Review List -->
+    <main id="review-list" class="flex flex-col gap-2.5">
+
+      <article data-status="wrong" class="review-item bg-surface border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">Câu 104 · Part 5</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Bạn chọn: B · Đáp án: C</p>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-label="Sai">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+      </article>
+
+      <article data-status="skipped" class="review-item bg-surface border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">Câu 118 · Part 5</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Bạn chọn: – · Đáp án: A</p>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface-muted flex items-center justify-center shrink-0" aria-label="Bỏ qua">
+          <i data-lucide="minus" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+      </article>
+
+      <article data-status="wrong" class="review-item bg-surface border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">Câu 131 · Part 6</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Bạn chọn: A · Đáp án: B</p>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-label="Sai">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+      </article>
+
+      <article data-status="correct" class="review-item bg-surface border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">Câu 147 · Part 7</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Bạn chọn: D · Đáp án: D</p>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center shrink-0" aria-label="Đúng">
+          <i data-lucide="check" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+      </article>
+
+    </main>
+
+    <!-- Bottom Action -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-outline px-page-margin py-3">
+      <button type="button" class="w-full min-h-[48px] px-6 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-lg">Về danh sách đề</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.filter-tab');
+      const items = document.querySelectorAll('.review-item');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+            t.className = active
+              ? 'filter-tab min-h-[48px] px-3 py-2 rounded-full bg-primary text-on-primary font-headline text-label-lg'
+              : 'filter-tab min-h-[48px] px-3 py-2 rounded-full bg-surface text-on-surface border border-outline font-headline text-label-lg';
+          });
+
+          items.forEach((item) => {
+            const status = item.getAttribute('data-status');
+            item.hidden = filter !== 'all' && status !== filter;
+          });
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

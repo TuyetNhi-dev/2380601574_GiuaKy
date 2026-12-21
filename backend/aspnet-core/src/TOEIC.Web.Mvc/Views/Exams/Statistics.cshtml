@@ -1,0 +1,141 @@
+@using TOEIC.Web.Views
+@model TOEIC.Exams.Dto.ExamStatisticsDto
+@{
+    Layout = "~/Views/Shared/_LecturerLayout.cshtml";
+    ViewBag.Title = "Thống kê";
+    ViewBag.Nav = "stats";
+    ViewBag.HeaderText = "Phân tích kết quả thi & chất lượng câu hỏi";
+    var vi = ExamViewHelper.Vi;
+    var bars = Model.ScoreByExam;
+    var lowest = bars.Where(b => b.AverageScore != null).OrderBy(b => b.AverageScore).FirstOrDefault();
+    var showLowest = bars.Count(b => b.AverageScore != null) > 1;
+}
+<main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+    <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Thống kê</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Theo dõi lượt làm bài, điểm trung bình theo đề và 10 câu hỏi có tỷ lệ sai cao nhất.</p>
+    </div>
+
+    <!-- 3 KPI Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <article class="h-full bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-variant">Lượt làm bài</span>
+                <span class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center">
+                    <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+            </div>
+            <p class="font-display text-display-lg text-on-surface tabular-nums">@Model.AttemptCount.ToString("N0", vi)</p>
+            @if (Model.AttemptChangePercent is double change)
+            {
+                <span class="font-body text-body-sm @(change >= 0 ? "text-on-success-container" : "text-error")">@(change >= 0 ? "+" : "")@change.ToString("0.#", vi)% so với tháng trước</span>
+            }
+            else
+            {
+                <span class="font-body text-body-sm text-on-surface-variant">Chưa có dữ liệu tháng trước</span>
+            }
+        </article>
+        <article class="h-full bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-variant">Điểm trung bình</span>
+                <span class="w-9 h-9 rounded bg-warning-container text-accent flex items-center justify-center">
+                    <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+            </div>
+            <p class="font-display text-display-lg text-on-surface tabular-nums">@(Model.AttemptCount == 0 ? "–" : Model.AverageScore.ToString()) / 495</p>
+            @if (Model.AverageScoreChange is int diff)
+            {
+                <span class="font-body text-body-sm @(diff >= 0 ? "text-on-success-container" : "text-error")">@(diff >= 0 ? "Tăng" : "Giảm") @Math.Abs(diff) điểm so với tháng trước</span>
+            }
+            else
+            {
+                <span class="font-body text-body-sm text-on-surface-variant">Quy đổi tuyến tính từ số câu đúng</span>
+            }
+        </article>
+        <article class="h-full bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface-variant">Đề đã xuất bản</span>
+                <span class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center">
+                    <i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+            </div>
+            <p class="font-display text-display-lg text-on-surface tabular-nums">@Model.PublishedCount</p>
+            <span class="font-body text-body-sm text-on-surface-variant">@Model.DraftCount đề nháp đang chờ rà soát</span>
+        </article>
+    </section>
+
+    <!-- Biểu đồ cột Điểm trung bình theo đề -->
+    <section class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Điểm trung bình theo đề</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Trục tung: Điểm Reading (0 – 495) • Trục hoành: Mã đề thi</p>
+        </div>
+        @if (bars.Count == 0)
+        {
+            <p class="font-body text-body-md text-on-surface-variant">Chưa có đề thi nào.</p>
+        }
+        else
+        {
+            <div class="flex gap-gutter-md pt-2">
+                <!-- Trục tung -->
+                <div class="flex flex-col justify-between h-52 pb-7 text-right font-mono text-mono-md text-on-surface-variant tabular-nums" aria-hidden="true">
+                    <span>495</span><span>375</span><span>250</span><span>125</span><span>0</span>
+                </div>
+                <!-- Vùng cột -->
+                <div class="flex-1 flex flex-col min-w-0">
+                    <div class="grid gap-gutter-md items-end h-44 border-l border-b border-outline-variant px-gutter-md" style="grid-template-columns: repeat(@bars.Count, minmax(0, 1fr));" role="list">
+                        @foreach (var b in bars)
+                        {
+                            var pct = b.AverageScore == null ? 0 : Math.Round(b.AverageScore.Value * 100.0 / 495);
+                            var isLow = showLowest && lowest != null && b.ExamId == lowest.ExamId;
+                            <div role="listitem" class="flex flex-col items-center gap-1 h-full justify-end group" title="@b.Title: @(b.AverageScore?.ToString() ?? "chưa có lượt làm") (@b.AttemptCount lượt)">
+                                <span class="px-2 py-0.5 rounded bg-on-surface text-surface font-mono text-mono-md tabular-nums">@(b.AverageScore?.ToString() ?? "–")</span>
+                                <div class="w-12 max-w-full rounded-t @(isLow ? "bg-accent" : "bg-primary group-hover:bg-primary-light") transition-colors" style="height: @(pct)%;"></div>
+                            </div>
+                        }
+                    </div>
+                    <div class="grid gap-gutter-md px-gutter-md pt-2 text-center font-body text-body-sm text-on-surface-variant" style="grid-template-columns: repeat(@bars.Count, minmax(0, 1fr));">
+                        @foreach (var b in bars)
+                        {
+                            <span class="truncate" title="@b.Title">@b.Title</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
+
+    <!-- Bảng Top 10 câu sai nhiều nhất -->
+    <section class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+        <div class="p-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Top 10 câu sai nhiều nhất</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Câu</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Part</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Tỷ lệ sai (%)</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Đáp án đúng</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                @if (Model.TopWrongQuestions.Count == 0)
+                {
+                    <tr><td colspan="4" class="px-gutter-md py-gutter-lg text-center text-on-surface-variant">Chưa có bài làm nào được nộp.</td></tr>
+                }
+                @foreach (var q in Model.TopWrongQuestions)
+                {
+                    <tr class="hover:bg-surface-container-low">
+                        <td class="px-gutter-md py-2.5">Câu @q.Number — @ExamViewHelper.Shorten(q.Content, 70) <span class="text-on-surface-variant">(@q.ExamTitle)</span></td>
+                        <td class="px-gutter-md py-2.5">Part @q.Part</td>
+                        <td class="px-gutter-md py-2.5 font-semibold @(q.WrongPercent >= 55 ? "text-error" : "text-on-warning-container") tabular-nums">@q.WrongPercent.ToString("0.0", vi)%</td>
+                        <td class="px-gutter-md py-2.5 font-mono text-mono-md">@q.CorrectAnswer</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>

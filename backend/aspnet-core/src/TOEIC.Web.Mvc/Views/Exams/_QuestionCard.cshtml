@@ -1,0 +1,43 @@
+@model TOEIC.Exams.Dto.QuestionDetailDto
+<article id="q-@Model.Id" class="bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+    <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-2 max-w-[75ch]">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-md px-2 py-0.5 rounded bg-primary-tint text-on-primary-tint">Câu @Model.Number</span>
+                <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị câu: @(Model.ShuffleQuestion ? "Có" : "Không")</span>
+                <span class="font-label text-label-md px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant">Hoán vị đáp án: @(Model.ShuffleAnswers ? "Có" : "Không")</span>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.Content))
+            {
+                <p class="font-body text-body-lg text-on-surface whitespace-pre-line">@Model.Content</p>
+            }
+        </div>
+        <button type="button" data-edit-question="@Model.Id" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant text-primary hover:bg-primary-tint font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Sửa</span>
+        </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+        @foreach (var o in Model.Options)
+        {
+            if (o.Label == Model.CorrectAnswer)
+            {
+                <div class="px-3.5 py-2.5 rounded border border-success bg-success-container text-on-success-container font-label text-label-lg flex items-center justify-between gap-2">
+                    <span>@o.Label. @o.Content</span>
+                    <span class="inline-flex items-center gap-1 font-label text-label-md shrink-0">
+                        <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>Đáp án đúng</span>
+                    </span>
+                </div>
+            }
+            else
+            {
+                <div class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface font-body text-body-md">@o.Label. @o.Content</div>
+            }
+        }
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Hint))
+    {
+        <p class="font-body text-body-sm text-on-surface-variant italic">Gợi ý: @Model.Hint</p>
+    }
+</article>

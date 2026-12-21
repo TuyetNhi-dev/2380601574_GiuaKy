@@ -1,0 +1,183 @@
+@model TOEIC.Web.Models.Student.StudentExamListViewModel
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+    ViewBag.Title = "Danh sách đề thi";
+    const string primaryBtn = "w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+    const string secondaryBtn = "w-full min-h-[48px] px-5 py-3 rounded-md bg-surface text-on-surface border border-outline font-headline text-label-lg inline-flex items-center justify-center gap-2 hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+}
+<div class="min-h-screen w-full max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+
+    <!-- Top Greeting Header -->
+    <header class="flex items-center justify-between gap-3 pt-2 pb-1">
+        <div class="flex flex-col gap-0.5">
+            <p class="font-body text-label-md text-on-surface-muted">TOEIC Reading · 75 phút</p>
+            <h1 class="font-headline text-headline-lg text-on-background">Xin chào, @Model.DisplayName</h1>
+        </div>
+        <div class="relative">
+            <button id="avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Tài khoản"
+                    class="w-12 h-12 rounded-full bg-primary-container border border-outline flex items-center justify-center text-primary shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+            <div id="avatar-menu" role="menu" hidden class="absolute right-0 mt-2 w-44 bg-surface border border-outline rounded-md shadow-lg p-1 z-30">
+                <a role="menuitem" href="@Url.Action("Logout", "Account")" class="flex items-center gap-2 min-h-[44px] px-3 rounded-sm text-on-surface hover:bg-error-container hover:text-on-error-container font-body text-body-md">
+                    <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Title -->
+    <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-on-surface">Danh sách đề thi</h2>
+        <span class="font-body text-label-md text-on-surface-muted tabular-nums">@Model.Exams.Count đề thi</span>
+    </div>
+
+    <!-- Exam List -->
+    <main class="flex flex-col gap-3">
+        @if (Model.Exams.Count == 0)
+        {
+            <div class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col items-center text-center gap-2">
+                <i data-lucide="inbox" class="w-8 h-8 text-on-surface-muted" aria-hidden="true"></i>
+                <p class="font-body text-body-md text-on-surface-muted">Chưa có đề thi nào được xuất bản.</p>
+            </div>
+        }
+        @foreach (var exam in Model.Exams)
+        {
+            <article class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-3">
+                <header class="flex flex-col gap-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-headline text-title-lg text-on-surface text-balance">@exam.Title</h3>
+                        @if (exam.InProgressAttemptId != null)
+                        {
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container shrink-0">
+                                <i data-lucide="timer" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span class="font-body text-label-md">Đang làm</span>
+                            </span>
+                        }
+                        else if (exam.LastAttemptId != null)
+                        {
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container shrink-0">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                                <span class="font-body text-label-md tabular-nums">Đã làm – @exam.LastCorrect/@exam.LastTotal</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-muted shrink-0">
+                                <i data-lucide="circle-dashed" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span class="font-body text-label-md">Chưa làm</span>
+                            </span>
+                        }
+                    </div>
+                    <p class="flex items-center gap-1.5 font-body text-body-md text-on-surface-muted tabular-nums">
+                        <i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                        <span>@exam.QuestionCount câu · @exam.DurationMinutes phút</span>
+                    </p>
+                </header>
+                <footer class="flex flex-col gap-2">
+                    @if (exam.InProgressAttemptId != null)
+                    {
+                        <a href="@Url.Action("Take", new { id = exam.InProgressAttemptId })" class="@primaryBtn">
+                            <span>Tiếp tục làm bài</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="button" class="start-exam-btn @primaryBtn"
+                                data-exam-id="@exam.Id" data-exam-title="@exam.Title"
+                                data-exam-count="@exam.QuestionCount" data-exam-duration="@exam.DurationMinutes">
+                            <span>@(exam.LastAttemptId != null ? "Làm lại" : "Bắt đầu thi")</span>
+                        </button>
+                    }
+                    @if (exam.LastAttemptId != null)
+                    {
+                        <a href="@Url.Action("Result", new { id = exam.LastAttemptId })" class="@secondaryBtn">
+                            <span>Xem kết quả</span>
+                        </a>
+                    }
+                </footer>
+            </article>
+        }
+    </main>
+</div>
+
+<!-- Confirm Bottom Sheet -->
+<div id="confirm-sheet-backdrop" hidden class="fixed inset-0 z-40 bg-on-background/40 flex items-end justify-center">
+    <section id="confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full max-w-[390px] bg-surface rounded-t-xl border-t border-outline p-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+        <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+        <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1">
+                <h2 id="sheet-title" class="font-headline text-headline-md text-on-surface"></h2>
+                <p id="sheet-subtitle" class="font-body text-body-lg text-on-surface-muted text-pretty"></p>
+            </div>
+            <button id="close-sheet-btn" type="button" aria-label="Đóng" class="w-12 h-12 -mr-2 -mt-2 flex items-center justify-center rounded-md text-on-surface-muted hover:bg-surface-container">
+                <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="bg-surface-container rounded-lg p-gutter-md flex items-center gap-3">
+            <i data-lucide="clock" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+            <p id="sheet-info" class="font-body text-body-md text-on-surface"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+            <button id="cancel-sheet-btn" type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-surface text-on-surface border border-outline font-headline text-label-lg">
+                <span>Hủy</span>
+            </button>
+            <button id="confirm-start-btn" type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg disabled:opacity-60">
+                <span>Bắt đầu</span>
+            </button>
+        </div>
+    </section>
+</div>
+
+@section scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const backdrop = document.getElementById('confirm-sheet-backdrop');
+        const confirmBtn = document.getElementById('confirm-start-btn');
+        let examId = null;
+
+        // Menu tài khoản
+        const avatarBtn = document.getElementById('avatar-btn');
+        const avatarMenu = document.getElementById('avatar-menu');
+        avatarBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            avatarMenu.hidden = !avatarMenu.hidden;
+            avatarBtn.setAttribute('aria-expanded', String(!avatarMenu.hidden));
+        });
+        document.addEventListener('click', () => { avatarMenu.hidden = true; avatarBtn.setAttribute('aria-expanded', 'false'); });
+
+        const close = () => { backdrop.hidden = true; examId = null; };
+
+        document.querySelectorAll('.start-exam-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                examId = Number(btn.dataset.examId);
+                document.getElementById('sheet-title').textContent = btn.dataset.examTitle;
+                document.getElementById('sheet-subtitle').textContent = `Bài thi ${btn.dataset.examDuration} phút, tự nộp khi hết giờ`;
+                document.getElementById('sheet-info').textContent = `${btn.dataset.examCount} câu (Part 5, 6, 7) · Đồng hồ đếm ngược liên tục`;
+                backdrop.hidden = false;
+                confirmBtn.focus();
+            });
+        });
+
+        document.getElementById('close-sheet-btn').addEventListener('click', close);
+        document.getElementById('cancel-sheet-btn').addEventListener('click', close);
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !backdrop.hidden) close(); });
+
+        confirmBtn.addEventListener('click', async () => {
+            if (!examId) return;
+            confirmBtn.disabled = true;
+            try {
+                const attemptId = await toeic.api('POST', 'StudentExam/Start', { id: examId });
+                window.location.href = '@Url.Action("Take")/' + attemptId;
+            } catch (ex) {
+                toeic.toast(ex.message, 'error');
+                confirmBtn.disabled = false;
+            }
+        });
+    });
+</script>
+}

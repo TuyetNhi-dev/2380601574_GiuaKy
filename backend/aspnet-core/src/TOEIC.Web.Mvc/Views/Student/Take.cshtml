@@ -1,0 +1,345 @@
+@using System.Text.Json
+@model TOEIC.Exams.Dto.AttemptDto
+@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+    ViewBag.Title = Model.ExamTitle;
+    var json = JsonSerializer.Serialize(Model, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+}
+<div class="relative min-h-screen w-full max-w-[390px] mx-auto flex flex-col">
+    <!-- Sticky Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-page-margin py-2.5 flex items-center justify-between gap-2">
+        <div id="timer-badge" role="timer" aria-live="off" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+            <i data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+            <span id="timer-text" class="font-headline text-label-lg tabular-nums">--:--</span>
+            <span id="timer-warning" hidden class="font-body text-label-md text-on-accent-container">Còn 5 phút</span>
+        </div>
+        <span id="progress-text" class="font-body text-label-md text-on-surface-muted tabular-nums"></span>
+        <button id="submit-btn" type="button" class="min-h-[48px] px-4 py-2 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center shrink-0 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span>Nộp bài</span>
+        </button>
+    </header>
+
+    <!-- Main Exam Content -->
+    <main id="exam-main" class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-24">
+        <div class="flex items-center justify-between min-h-[48px]">
+            <span id="question-label" class="font-headline text-title-md text-primary"></span>
+            <span id="save-status" class="font-body text-label-md text-on-surface-muted" aria-live="polite"></span>
+        </div>
+
+        <!-- Passage / Sentence -->
+        <section id="passage-card" aria-label="Đoạn văn đọc hiểu" class="bg-surface-container border border-outline rounded-lg p-gutter-md max-h-[260px] overflow-y-auto flex flex-col gap-3"></section>
+
+        <!-- Question Prompt -->
+        <section aria-label="Câu hỏi và lựa chọn" class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+                <h2 id="question-prompt" class="font-headline text-title-md text-on-surface"></h2>
+                <span id="clear-hint" class="font-body text-label-md text-on-surface-muted shrink-0 pt-1"></span>
+            </div>
+            <div id="options-group" role="radiogroup" aria-labelledby="question-prompt" class="flex flex-col gap-2.5"></div>
+        </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav aria-label="Điều hướng câu hỏi" class="sticky bottom-0 z-30 bg-surface border-t border-outline px-page-margin py-2.5 flex items-center justify-between gap-2">
+        <button id="prev-btn" type="button" class="min-h-[48px] px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline font-headline text-label-lg inline-flex items-center justify-center gap-1.5 hover:bg-surface-container disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Câu trước</span>
+        </button>
+        <button id="grid-btn" type="button" aria-label="Mở danh sách câu hỏi" class="min-h-[48px] min-w-[48px] px-3 py-2.5 rounded-md bg-surface-container text-on-surface border border-outline inline-flex items-center justify-center gap-1.5 hover:bg-primary-container/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="layout-grid" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+        </button>
+        <button id="next-btn" type="button" class="min-h-[48px] px-4 py-2.5 rounded-md bg-primary text-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-1.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="next-label">Câu sau</span>
+            <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+    </nav>
+</div>
+
+<!-- Bottom Sheet: Danh sách câu -->
+<div id="grid-backdrop" hidden class="fixed inset-0 z-40 bg-on-background/40 pt-14 flex flex-col justify-end items-center">
+    <section role="dialog" aria-modal="true" aria-labelledby="grid-sheet-title" class="w-full max-w-[390px] bg-surface rounded-t-xl border-t border-outline px-page-margin pt-3 pb-gutter-lg flex flex-col gap-gutter-md">
+        <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+        <header class="flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+                <h1 id="grid-sheet-title" class="font-headline text-headline-md text-on-surface"></h1>
+                <p id="grid-sheet-sub" class="font-body text-label-md text-on-surface-muted tabular-nums"></p>
+            </div>
+            <button id="grid-close" type="button" aria-label="Đóng danh sách câu" class="w-12 h-12 -mr-2 flex items-center justify-center rounded-md text-on-surface-muted hover:bg-surface-container">
+                <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+        </header>
+        <div class="bg-surface-container rounded-lg p-3 flex flex-wrap items-center justify-between gap-3" aria-label="Chú thích trạng thái câu hỏi">
+            <div class="flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-sm bg-primary text-on-primary inline-flex items-center justify-center" aria-hidden="true">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span class="font-body text-label-md text-on-surface">Đã làm</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-sm bg-surface border border-outline inline-block" aria-hidden="true"></span>
+                <span class="font-body text-label-md text-on-surface">Chưa làm</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-sm bg-surface border border-outline ring-2 ring-primary ring-offset-1 inline-block" aria-hidden="true"></span>
+                <span class="font-body text-label-md text-on-surface">Đang xem</span>
+            </div>
+        </div>
+        <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-[480px] overflow-y-auto p-1" aria-label="Lưới câu hỏi"></div>
+    </section>
+</div>
+
+<!-- Dialog: Xác nhận nộp bài / Hết giờ -->
+<div id="dialog-backdrop" hidden class="fixed inset-0 z-50 bg-on-background/40 flex flex-col items-center justify-center p-page-margin gap-4">
+    <section id="dialog-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="w-full max-w-[358px] bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="send" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+                <h1 id="confirm-title" class="font-headline text-headline-md text-on-surface">Xác nhận nộp bài</h1>
+                <p id="confirm-text" class="font-body text-body-lg text-on-surface-muted text-pretty"></p>
+            </div>
+        </header>
+        <footer class="grid grid-cols-2 gap-3 pt-1">
+            <button id="confirm-cancel" type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-surface text-on-surface border border-outline font-headline text-label-lg hover:bg-surface-container">
+                <span>Làm tiếp</span>
+            </button>
+            <button id="confirm-submit" type="button" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg hover:opacity-95 disabled:opacity-60">
+                <span>Nộp bài</span>
+            </button>
+        </footer>
+    </section>
+
+    <section id="dialog-timeup" hidden role="alertdialog" aria-modal="true" aria-labelledby="timeup-title" class="w-full max-w-[358px] bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                <i data-lucide="alarm-clock-off" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+                <h1 id="timeup-title" class="font-headline text-headline-md text-on-surface">Hết giờ làm bài</h1>
+                <p class="font-body text-body-lg text-on-surface-muted text-pretty">Đã hết giờ – bài làm đã được tự động nộp</p>
+            </div>
+        </header>
+        <div class="bg-surface-container rounded-md px-3 py-2.5 flex items-center gap-2 text-on-surface-muted">
+            <i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-md">Các đáp án đã được khóa</span>
+        </div>
+        <footer>
+            <a id="timeup-result" href="@Url.Action("Result", new { id = Model.AttemptId })" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-headline text-label-lg hover:opacity-95 inline-flex items-center justify-center">
+                <span>Xem kết quả</span>
+            </a>
+        </footer>
+    </section>
+</div>
+
+<script type="application/json" id="attempt-data">@Html.Raw(json)</script>
+
+@section scripts {
+<script>
+(function () {
+    const data = JSON.parse(document.getElementById('attempt-data').textContent);
+    const resultUrl = '@Url.Action("Result", new { id = Model.AttemptId })';
+    const questions = data.questions;
+    const passages = Object.fromEntries(data.passages.map(p => [p.id, p]));
+    const answers = new Map(questions.map(q => [q.questionId, q.selectedLabel || null]));
+    const deadline = Date.now() + data.remainingSeconds * 1000;
+    const storageKey = 'toeic-attempt-' + data.attemptId + '-index';
+
+    let index = Math.min(Number(sessionStorage.getItem(storageKey)) || 0, questions.length - 1);
+    let locked = false;
+    let saveChain = Promise.resolve();
+    let pendingSaves = 0;
+    let timer = null;
+
+    const $ = (id) => document.getElementById(id);
+    const answeredCount = () => [...answers.values()].filter(Boolean).length;
+
+    // ---------------- Timer ----------------
+    const timerBadge = $('timer-badge'), timerText = $('timer-text'), timerWarning = $('timer-warning');
+    function tick() {
+        const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+        const m = Math.floor(left / 60), s = left % 60;
+        timerText.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        const warn = left <= 300;
+        timerWarning.hidden = !warn || left === 0;
+        timerBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ' +
+            (warn ? 'bg-accent-container text-on-accent-container' : 'bg-primary-container text-on-primary-container');
+        if (left === 0 && !locked) timeUp();
+    }
+
+    // ---------------- Render ----------------
+    const optionBase = 'option-card w-full min-h-[56px] rounded-lg px-gutter-md py-3 flex items-center justify-between gap-3 text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ';
+
+    function renderQuestion() {
+        const q = questions[index];
+        sessionStorage.setItem(storageKey, index);
+        $('question-label').textContent = `Part ${q.part} · Câu ${q.number}`;
+
+        const card = $('passage-card');
+        if (q.groupId && passages[q.groupId]) {
+            card.innerHTML = toeic.passageHtml(passages[q.groupId].passageText);
+            card.classList.add('max-h-[260px]', 'overflow-y-auto');
+            $('question-prompt').textContent = q.content || `Chọn đáp án đúng cho vị trí [${q.number}]:`;
+        } else {
+            card.innerHTML = toeic.passageHtml(q.content);
+            card.classList.remove('max-h-[260px]', 'overflow-y-auto');
+            $('question-prompt').textContent = 'Chọn đáp án đúng:';
+        }
+        card.scrollTop = 0;
+
+        const selected = answers.get(q.questionId);
+        $('options-group').innerHTML = q.options.map(o => {
+            const on = o.label === selected;
+            return `<button type="button" role="radio" aria-checked="${on}" data-label="${o.label}" ${locked ? 'disabled' : ''}
+                class="${optionBase}${on ? 'bg-primary-container/50 border-2 border-primary' : 'bg-surface border border-outline hover:bg-primary-container/20'} ${locked ? 'opacity-60 cursor-not-allowed' : ''}">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center font-headline text-label-lg shrink-0 ${on ? 'bg-primary text-on-primary' : 'border border-outline bg-surface text-on-surface'}">${o.displayLabel}</span>
+                    <span class="font-body text-body-lg text-on-surface">${toeic.escapeHtml(o.content)}</span>
+                </div>
+                <i data-lucide="${on ? 'check-circle-2' : 'circle'}" class="w-5 h-5 shrink-0 ${on ? 'text-primary' : 'text-on-surface-muted'}" aria-hidden="true"></i>
+            </button>`;
+        }).join('');
+
+        $('clear-hint').textContent = locked ? 'Đã khóa' : selected ? 'Nhấn lại để bỏ chọn' : 'Chưa chọn đáp án';
+        $('prev-btn').disabled = index === 0;
+        $('next-label').textContent = index === questions.length - 1 ? 'Nộp bài' : 'Câu sau';
+        renderProgress();
+        toeic.icons();
+    }
+
+    function renderProgress() {
+        $('progress-text').textContent = `Đã làm ${answeredCount()}/${questions.length}`;
+    }
+
+    function renderGrid() {
+        const first = questions[0]?.number, last = questions[questions.length - 1]?.number;
+        $('grid-sheet-title').textContent = `Danh sách câu (${first}–${last})`;
+        $('grid-sheet-sub').textContent = `Đã làm ${answeredCount()}/${questions.length} · Đang xem câu ${questions[index].number}`;
+        $('question-grid').innerHTML = questions.map((q, i) => {
+            const done = !!answers.get(q.questionId);
+            const cur = i === index;
+            let cls = 'min-h-[48px] rounded-sm font-headline text-label-md tabular-nums flex flex-col items-center justify-center gap-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none ';
+            cls += done ? 'bg-primary text-on-primary ' : 'bg-surface text-on-surface border border-outline ';
+            if (cur) cls += 'ring-2 ring-primary ring-offset-2 ';
+            const label = `Câu ${q.number}${done ? ', đã làm' : ', chưa làm'}${cur ? ', đang xem' : ''}`;
+            return `<button type="button" data-index="${i}" aria-label="${label}" class="${cls}"><span>${q.number}</span>${done ? '<i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>' : ''}</button>`;
+        }).join('');
+        toeic.icons();
+    }
+
+    function go(i) {
+        if (i < 0 || i >= questions.length) return;
+        index = i;
+        renderQuestion();
+        window.scrollTo({ top: 0 });
+    }
+
+    // ---------------- Answer ----------------
+    function select(label) {
+        if (locked) return;
+        const q = questions[index];
+        const prev = answers.get(q.questionId);
+        const next = prev === label ? null : label; // nhấn lại để bỏ chọn
+        answers.set(q.questionId, next);
+        renderQuestion();
+
+        pendingSaves++;
+        $('save-status').textContent = 'Đang lưu…';
+        saveChain = saveChain.then(() =>
+            toeic.api('POST', 'StudentExam/SaveAnswer', { attemptId: data.attemptId, questionId: q.questionId, selectedLabel: next })
+                .catch(ex => {
+                    if (answers.get(q.questionId) === next) answers.set(q.questionId, prev);
+                    toeic.toast(ex.message, 'error');
+                    if (/hết giờ|đã được nộp/i.test(ex.message)) timeUp(true);
+                    else renderQuestion();
+                })
+                .finally(() => {
+                    pendingSaves--;
+                    $('save-status').textContent = pendingSaves ? 'Đang lưu…' : 'Đã lưu';
+                }));
+    }
+
+    // ---------------- Submit ----------------
+    function openDialog(which) {
+        $('dialog-backdrop').hidden = false;
+        $('dialog-confirm').hidden = which !== 'confirm';
+        $('dialog-timeup').hidden = which !== 'timeup';
+    }
+
+    function askSubmit() {
+        if (locked) return openDialog('timeup');
+        const left = questions.length - answeredCount();
+        $('confirm-text').textContent = left > 0
+            ? `Bạn còn ${left} câu chưa làm. Bạn có chắc muốn nộp bài?`
+            : 'Bạn đã làm hết các câu. Bạn có chắc muốn nộp bài?';
+        openDialog('confirm');
+        $('confirm-submit').focus();
+    }
+
+    async function submit() {
+        $('confirm-submit').disabled = true;
+        try {
+            await saveChain;
+            await toeic.api('POST', 'StudentExam/Submit', { id: data.attemptId });
+            sessionStorage.removeItem(storageKey);
+            window.location.href = resultUrl;
+        } catch (ex) {
+            toeic.toast(ex.message, 'error');
+            $('confirm-submit').disabled = false;
+        }
+    }
+
+    async function timeUp(alreadySubmitted) {
+        if (locked) return;
+        locked = true;
+        clearInterval(timer);
+        timerText.textContent = '00:00';
+        renderQuestion();
+        openDialog('timeup');
+        sessionStorage.removeItem(storageKey);
+        if (!alreadySubmitted) {
+            try { await saveChain; await toeic.api('POST', 'StudentExam/Submit', { id: data.attemptId }); }
+            catch (ex) { /* server cũng tự nộp khi hết giờ */ }
+        }
+    }
+
+    // ---------------- Events ----------------
+    $('options-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('.option-card');
+        if (btn) select(btn.dataset.label);
+    });
+    $('prev-btn').addEventListener('click', () => go(index - 1));
+    $('next-btn').addEventListener('click', () => index === questions.length - 1 ? askSubmit() : go(index + 1));
+    $('submit-btn').addEventListener('click', askSubmit);
+    $('grid-btn').addEventListener('click', () => { renderGrid(); $('grid-backdrop').hidden = false; });
+    $('grid-close').addEventListener('click', () => $('grid-backdrop').hidden = true);
+    $('grid-backdrop').addEventListener('click', (e) => { if (e.target.id === 'grid-backdrop') e.target.hidden = true; });
+    $('question-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-index]');
+        if (!btn) return;
+        $('grid-backdrop').hidden = true;
+        go(Number(btn.dataset.index));
+    });
+    $('confirm-cancel').addEventListener('click', () => $('dialog-backdrop').hidden = true);
+    $('confirm-submit').addEventListener('click', submit);
+
+    document.addEventListener('keydown', (e) => {
+        if (!$('dialog-backdrop').hidden || !$('grid-backdrop').hidden) {
+            if (e.key === 'Escape') { $('grid-backdrop').hidden = true; if (!locked) $('dialog-backdrop').hidden = true; }
+            return;
+        }
+        if (e.target.closest('input, textarea')) return;
+        if (e.key === 'ArrowLeft') go(index - 1);
+        if (e.key === 'ArrowRight') go(index + 1);
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+        if (pendingSaves > 0) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    renderQuestion();
+    tick();
+    timer = setInterval(tick, 1000);
+})();
+</script>
+}
