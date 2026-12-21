@@ -351,12 +351,14 @@ namespace TOEIC.Exams.Import
                 Err(dup.Skip(1).First().Line, $"Câu {dup.Key}: bị trùng số thứ tự");
             }
 
-            // Trùng nội dung
-            var seen = new Dictionary<string, ParsedQuestion>();
+            // Trùng nội dung — câu Part 7 chỉ so trong cùng một nhóm, vì các bài đọc khác nhau
+            // hay dùng chung câu hỏi như "What is the purpose of the e-mail?"
+            var seen = new Dictionary<(ParsedGroup, string), ParsedQuestion>();
             foreach (var q in output.Questions.Where(q => !string.IsNullOrWhiteSpace(q.Content)))
             {
-                var key = Regex.Replace(q.Content.ToLowerInvariant(), @"\s+", " ").Trim();
-                if (q.Part == 6 || key.Length < 15) continue; // câu Part 6 thường có nội dung chung
+                var text = Regex.Replace(q.Content.ToLowerInvariant(), @"\s+", " ").Trim();
+                if (q.Part == 6 || text.Length < 15) continue; // câu Part 6 thường có nội dung chung
+                var key = (q.Group, text);
                 if (seen.TryGetValue(key, out var first))
                     Err(q.Line, $"Câu {q.Number}: trùng nội dung với câu {first.Number}");
                 else

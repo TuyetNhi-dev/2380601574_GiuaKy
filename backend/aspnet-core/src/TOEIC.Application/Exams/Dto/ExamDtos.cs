@@ -131,6 +131,7 @@ namespace TOEIC.Exams.Dto
         public int Part { get; set; }
         public int? GroupId { get; set; }
         public string Content { get; set; }
+        public string Hint { get; set; }
         public string SelectedLabel { get; set; }
         public List<AttemptOptionDto> Options { get; set; } = new();
     }

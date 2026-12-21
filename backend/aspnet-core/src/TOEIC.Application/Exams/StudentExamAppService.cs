@@ -157,6 +157,7 @@ namespace TOEIC.Exams
                     Part = slot.Question.Part,
                     GroupId = slot.Question.GroupId,
                     Content = slot.Question.Content,
+                    Hint = slot.Question.Hint,
                     SelectedLabel = selected.GetValueOrDefault(slot.Question.Id),
                     Options = slot.OrderedOptions.Select((o, i) => new AttemptOptionDto
                     {

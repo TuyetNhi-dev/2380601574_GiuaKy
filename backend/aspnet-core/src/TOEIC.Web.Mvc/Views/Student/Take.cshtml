@@ -35,6 +35,7 @@
                 <h2 id="question-prompt" class="font-headline text-title-md text-on-surface"></h2>
                 <span id="clear-hint" class="font-body text-label-md text-on-surface-muted shrink-0 pt-1"></span>
             </div>
+            <p id="question-hint" hidden class="font-body text-[13px] leading-5 text-on-surface-muted italic"></p>
             <div id="options-group" role="radiogroup" aria-labelledby="question-prompt" class="flex flex-col gap-2.5"></div>
         </section>
     </main>
@@ -186,6 +187,8 @@
             $('question-prompt').textContent = 'Chọn đáp án đúng:';
         }
         card.scrollTop = 0;
+        $('question-hint').textContent = q.hint ? `Gợi ý: ${q.hint}` : '';
+        $('question-hint').hidden = !q.hint;
 
         const selected = answers.get(q.questionId);
         $('options-group').innerHTML = q.options.map(o => {
